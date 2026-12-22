@@ -7,7 +7,7 @@
   position: relative; margin-top: -64px; padding: 128px var(--margen) 160px; overflow: clip;
   border-radius: var(--radio-l) var(--radio-l) 0 0;
 }
-.hoja--blanca { background: var(--blanco); }
+.hoja--blanca { background: var(--papel); }
 .hoja--vegetal { background: var(--vegetal); }
 .contacto-frase { padding-bottom: 96px; }
 .cab-hoja { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: end; margin-bottom: 64px; }

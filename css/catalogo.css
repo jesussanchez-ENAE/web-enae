@@ -4,7 +4,7 @@
 /* ---------- La E ----------
    Por defecto es un bloque quieto entre la portada y el índice (móvil, tableta y sin movimiento).
    Con .es-vivo (escritorio) la «E» de «ARE» crece con el scroll hasta llenar la escena. */
-.escena { position: relative; background: var(--blanco); }
+.escena { position: relative; background: var(--papel); }
 .gran-e { display: flex; max-width: var(--ancho); height: 560px; margin: 32px auto 64px; color: var(--blanco); }
 .gran-e :focus-visible { outline-color: var(--blanco); outline-offset: -8px; }
 .gran-e { --r: var(--esquina, var(--radio-m)); }
@@ -52,7 +52,7 @@
 .es-vivo .escena { position: sticky; top: 72px; height: var(--escena); overflow: hidden; }
 .es-vivo .portada-elias { position: absolute; inset: 0; background: none; }
 .es-vivo .he-stage, .es-vivo .he-canvas { height: 100%; min-height: 0; }
-.es-vivo .he-portrait { height: calc(100% - 64px); max-height: 852px; }
+.es-vivo .he-portrait { height: calc((100% - 64px) * var(--talla, 1)); max-height: 852px; }
 .es-vivo .he-giant-mid { top: 160px; z-index: 3; }
 /* Al cargar, la cabecera mide 56 px más: el texto se separa del borde para verse entero */
 .es-vivo .he-intro { bottom: 88px; }

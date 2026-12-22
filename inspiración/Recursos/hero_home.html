@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Hero editorial ENAE</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'SFUIDisplay';src:url('ASSET:SFUIDisplay-Black.otf') format('opentype');font-weight:900;font-display:swap}
+@font-face{font-family:'OpenSans';src:url('ASSET:OpenSans-Light.ttf') format('truetype');font-weight:300;font-display:swap}
+@font-face{font-family:'OpenSans';src:url('ASSET:OpenSans-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'OggText';src:url('ASSET:OggText-BoldItalic.otf') format('opentype');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:'OggText';src:url('ASSET:OggText-BookItalic.otf') format('opentype');font-weight:400;font-style:italic;font-display:swap}
+body{margin:0}
+a{color:#a91831}a:hover{color:#7d1124}
+.nv{color:#202221;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase}.nv:hover{color:#a91831}
+:focus-visible{outline:3px solid #a91831;outline-offset:3px}
+@keyframes rise{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) .3s both}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}}
+@property --sx{syntax:'<length>';inherits:true;initial-value:0px}
+@property --sy{syntax:'<length>';inherits:true;initial-value:0px}
+@property --sr{syntax:'<length>';inherits:true;initial-value:0px}
+@property --px{syntax:'<number>';inherits:true;initial-value:0}
+@property --py{syntax:'<number>';inherits:true;initial-value:0}
+@property --cx{syntax:'<length>';inherits:true;initial-value:-100px}
+@property --cy{syntax:'<length>';inherits:true;initial-value:-100px}
+.hero{transition:--sx .35s cubic-bezier(.2,.7,.2,1),--sy .35s cubic-bezier(.2,.7,.2,1),--sr .6s cubic-bezier(.2,.7,.2,1),--px 1.1s cubic-bezier(.2,.7,.2,1),--py 1.1s cubic-bezier(.2,.7,.2,1)}
+.pf{translate:calc(var(--px) * -6px) calc(var(--py) * -2.4px)}
+.py{translate:calc(var(--px) * -7.5px) calc(var(--py) * -2.6px)}
+.pl{translate:calc(var(--px) * -9px) calc(var(--py) * -2.7px)}
+.pp{translate:calc(var(--px) * 14px) 0}
+.lm{display:inline-block;overflow:hidden;vertical-align:top;padding:.16em .02em .06em;margin:-.16em -.02em -.06em}
+.lq{display:inline-block}
+.lt{display:inline-block;animation:lup 1.05s cubic-bezier(.2,.7,.2,1) both}
+.lt.dn{animation-name:ldn}
+@keyframes lup{from{transform:translateY(110%)}to{transform:none}}
+@keyframes ldn{from{transform:translateY(-110%)}to{transform:none}}
+.cur-d,.cur-r{position:absolute;left:0;top:0;z-index:25;pointer-events:none;border-radius:50%;opacity:0}
+.cur-d{width:10px;height:10px;margin:-5px 0 0 -5px;background:#a91831;translate:var(--cx) var(--cy);transition:opacity .3s,scale .3s}
+.cur-r{width:44px;height:44px;margin:-22px 0 0 -22px;border:1.5px solid #a91831;box-sizing:border-box;translate:var(--cx) var(--cy);scale:.2;transition:translate .18s cubic-bezier(.2,.7,.2,1),opacity .35s,scale .35s}
+.hero[data-c="1"],.hero[data-c="1"] *{cursor:none!important}
+.hero[data-c="1"] .cur-d{opacity:1}
+.hero[data-c="1"][data-l="1"] .cur-d{scale:.5}
+.hero[data-c="1"][data-l="1"] .cur-r{opacity:1;scale:1}
+@media (prefers-reduced-motion:reduce){.lt{animation:none}.cur-d,.cur-r{display:none}}
+.mo{-webkit-mask-image:radial-gradient(circle at var(--sx) var(--sy),transparent var(--sr),#000 calc(var(--sr) + 1px));mask-image:radial-gradient(circle at var(--sx) var(--sy),transparent var(--sr),#000 calc(var(--sr) + 1px))}
+.mi{-webkit-mask-image:radial-gradient(circle at var(--sx) var(--sy),#000 var(--sr),transparent calc(var(--sr) + 1px));mask-image:radial-gradient(circle at var(--sx) var(--sy),#000 var(--sr),transparent calc(var(--sr) + 1px))}
+@property --r{syntax:'<length>';inherits:false;initial-value:0px}
+.sp{position:absolute;inset:0;z-index:20;background:#202221;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));mask-image:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));animation:hole 1.25s cubic-bezier(.76,0,.24,1) 3.1s forwards}
+@keyframes hole{to{--r:900px;visibility:hidden}}
+.lg-b,.lg-s{fill:#ffffff;fill-opacity:0;stroke:#ffffff;stroke-width:.6;stroke-dasharray:1;stroke-dashoffset:1}
+.lg-b{animation:draw 1.5s cubic-bezier(.45,0,.2,1) .25s forwards,fillin .7s ease 1.45s forwards,tored .6s ease 2.25s forwards}
+@keyframes tored{from{fill:#ffffff}to{fill:#a91831}}
+.lg-s{animation:draw .9s cubic-bezier(.45,0,.2,1) 1.1s forwards,fillin .6s ease 1.7s forwards,tored .6s ease 2.3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fillin{to{fill-opacity:1;stroke-opacity:0}}
+.sp-l{animation:fade 1s .4s both}@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sp{display:none}}
+</style>
+</helmet>
+<div class="hero" ref="{{rootRef}}" onPointerMove="{{onMove}}" onPointerLeave="{{onLeave}}" style="width: 1440px; height: 900px; position: relative; overflow: hidden; background: {{paper}}; font-family: 'OpenSans',Arial,sans-serif; font-weight: 300; color: #202221">
+
+<!-- Navegación -->
+<header style="position: absolute; top: 0; left: 0; right: 0; height: 96px; padding: 0 56px; display: flex; align-items: center; justify-content: space-between; z-index: 5">
+<nav aria-label="Principal" style="display: flex; gap: 40px; align-items: center; flex: 1">
+<a class="nv" href="#" aria-current="page" style="color: #a91831; display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 8px; background: #a91831"></span>Inicio</a>
+<a class="nv" href="#">Másteres</a>
+<a class="nv" href="#">Executive</a>
+</nav>
+<a href="#" aria-label="ENAE Business School, inicio" style="display: flex"><img src="ASSET:logo-color.svg" alt="ENAE Business School" style="height: 48px; width: auto"></a>
+<div style="display: flex; gap: 40px; align-items: center; flex: 1; justify-content: flex-end">
+<a class="nv" href="#">Empresas</a>
+<a class="nv" href="#">Agenda</a>
+<a href="#" style="display: flex; align-items: center; gap: 14px; padding: 6px 6px 6px 24px; border: 1.5px solid #202221; border-radius: 999px; color: #202221; text-decoration: none; font-weight: 700; font-size: 15px; letter-spacing: .1em; text-transform: uppercase">Infórmate<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 44px; background: #a91831; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a>
+</div>
+</header>
+
+<!-- Tipografía gigante -->
+<h1 class="mo" aria-label="Lead your future" style="margin: 0; position: absolute; inset: 0; pointer-events: none; z-index: 1">
+<span class="pf" style="position: absolute; left: 48px; top: 100px; font-family: 'SFUIDisplay','Arial Black',sans-serif; font-weight: 900; font-size: 330px; line-height: 0.8; letter-spacing: -0.04em; color: #a91831"><span class="lm"><span class="lt" style="animation-delay: 0.300s">L</span></span><span class="lm"><span class="lt" style="animation-delay: 0.355s">E</span></span><span class="lm"><span class="lt" style="animation-delay: 0.410s">A</span></span><span class="lm"><span class="lt" style="animation-delay: 0.465s">D</span></span></span>
+<span class="rise py" style="position: absolute; left: 150px; top: 330px; font-family: 'OggText',Georgia,serif; font-style: italic; font-weight: 400; font-size: 120px; line-height: 1; color: #202221; animation-delay: 0.450s">your</span>
+<span class="pl" style="position: absolute; left: 452px; top: 410px; font-family: 'SFUIDisplay','Arial Black',sans-serif; font-weight: 900; font-size: 220px; line-height: 0.8; letter-spacing: -0.04em; color: #202221"><span class="lm"><span class="lt dn" style="animation-delay: 0.775s">F</span></span><span class="lm"><span class="lt dn" style="animation-delay: 0.720s">U</span></span><span class="lm"><span class="lt dn" style="animation-delay: 0.665s">T</span></span><span class="lm"><span class="lt dn" style="animation-delay: 0.610s">U</span></span><span class="lm"><span class="lt dn" style="animation-delay: 0.555s">R</span></span><span class="lm"><span class="lt dn" style="animation-delay: 0.500s">E</span></span></span>
+</h1>
+
+<!-- Recorte de alumna -->
+<div class="mo" style="position: absolute; inset: 0; z-index: 2; pointer-events: none">
+<img class="rise pp" src="ASSET:alumna-hero.webp" alt="Alumna de ENAE con el folleto de la escuela" style="position: absolute; left: 560px; top: 118px; height: 830px; width: auto; z-index: 2; filter: drop-shadow(-14px 22px 28px rgba(32,34,33,.28)) drop-shadow(0 2px 2px rgba(32,34,33,.15)); animation-delay: 0.400s">
+</div>
+<!-- Foco del cursor: retrato en duotono y letras en contorno -->
+<svg aria-hidden="true" width="0" height="0" style="position: absolute"><filter id="enae-duo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"></feColorMatrix><feComponentTransfer><feFuncR type="table" tableValues="0.125 0.878"></feFuncR><feFuncG type="table" tableValues="0.133 0.259"></feFuncG><feFuncB type="table" tableValues="0.129 0.361"></feFuncB></feComponentTransfer></filter></svg>
+<div class="mi" aria-hidden="true" style="position: absolute; inset: 0; z-index: 2; pointer-events: none; background: {{paper}}">
+<span class="pf" aria-hidden="true" style="position: absolute; left: 48px; top: 100px; font-family: 'SFUIDisplay','Arial Black',sans-serif; font-weight: 900; font-size: 330px; line-height: 0.8; letter-spacing: -0.04em; color: rgba(169,24,49,.3)"><span class="lm"><span class="lq">L</span></span><span class="lm"><span class="lq">E</span></span><span class="lm"><span class="lq">A</span></span><span class="lm"><span class="lq">D</span></span></span>
+<span class="py" aria-hidden="true" style="position: absolute; left: 150px; top: 330px; font-family: 'OggText',Georgia,serif; font-style: italic; font-weight: 400; font-size: 120px; line-height: 1; color: rgba(32,34,33,.25); animation-delay: 0.450s">your</span>
+<span class="pl" aria-hidden="true" style="position: absolute; left: 452px; top: 410px; font-family: 'SFUIDisplay','Arial Black',sans-serif; font-weight: 900; font-size: 220px; line-height: 0.8; letter-spacing: -0.04em; color: rgba(32,34,33,.25)"><span class="lm"><span class="lq">F</span></span><span class="lm"><span class="lq">U</span></span><span class="lm"><span class="lq">T</span></span><span class="lm"><span class="lq">U</span></span><span class="lm"><span class="lq">R</span></span><span class="lm"><span class="lq">E</span></span></span>
+<img class="pp" aria-hidden="true" src="ASSET:alumna-hero.webp" alt="" style="position: absolute; left: 560px; top: 118px; height: 830px; width: auto; opacity: .62; filter: brightness(1.08); animation-delay: 0.400s">
+</div>
+<div class="cur-r" aria-hidden="true"></div>
+<div class="cur-d" aria-hidden="true" style="box-shadow: 0 0 0 2px {{paper}}"></div>
+
+<!-- Columna izquierda -->
+<div style="position: absolute; left: 56px; top: 485px; width: 380px; z-index: 3">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: .18em; line-height: 2.1; text-transform: uppercase">Máster <span style="color: #a91831">/</span> MBA <span style="color: #a91831">/</span> Executive</p>
+<p style="margin: 18px 0 0; font-weight: 700; font-size: 30px; line-height: 1.2">Formación de negocio dentro de una red de +200 empresas.</p>
+<div aria-hidden="true" style="width: 64px; height: 3px; background: #a91831; margin: 20px 0"></div>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #404040">Másteres universitarios, doble título MBA y programas ejecutivos con la IA en el centro. Desde Murcia, con alumnos de 52 países.</p>
+<a href="#" style="display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; background: #a91831; color: #fff; text-decoration: none; font-weight: 700; font-size: 16px; padding: 15px 26px; border-radius: 999px">Encuentra tu programa <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+
+<!-- Carrusel de programas (en lugar de libros) -->
+<div style="position: absolute; right: 56px; top: 112px; width: 400px; z-index: 3">
+<div style="height: 220px; border-radius: 18px; background: #e9ecef; display: flex; align-items: center; justify-content: center">
+<div style="width: 128px; height: 176px; border-radius: 3px 8px 8px 3px; background: {{prog.cover}}; box-shadow: -6px 0 0 {{prog.spine}} inset, 10px 14px 24px rgba(32,34,33,.25); padding: 16px 14px 14px 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<p style="margin: 0; font-family: 'SFUIDisplay','Arial Black',sans-serif; font-weight: 900; font-size: 17px; line-height: 1.02; color: {{prog.ink}}; white-space: pre-line">{{prog.cover_t}}</p>
+<svg aria-hidden="true" width="26" height="30" viewBox="217 140 275 455" fill="{{prog.ink}}"><path d="M481.8,435.18h-183.03c-5.44,0-9.84-4.41-9.84-9.84v-85.17c0-5.44,4.41-9.84,9.84-9.84h147.67c5.44,0,9.84-4.41,9.84-9.84v-39.75c0-5.44-4.41-9.84-9.84-9.84h-147.67c-5.44,0-9.84-4.41-9.84-9.84v-77.32c0-5.44,4.41-9.84,9.84-9.84h177.14c5.44,0,9.84-4.41,9.84-9.84v-40.31c0-5.44-4.41-9.84-9.84-9.84H226.87c-5.44,0-9.84,4.41-9.84,9.84V485.34c0,5.44,4.41,9.84,9.84,9.84h254.93c5.44,0,9.84-4.41,9.84-9.84v-40.31c0-5.44-4.41-9.84-9.84-9.84"></path><path d="M485.94,554.51H222.72c-3.13,0-5.69,2.56-5.69,5.7v28.87c0,3.13,2.56,5.7,5.69,5.7H485.94c3.13,0,5.7-2.56,5.7-5.7v-28.87c0-3.13-2.56-5.7-5.7-5.7"></path></svg>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px">
+<div><p style="margin: 0; font-weight: 700; font-size: 15px">{{prog.name}}</p><p style="margin: 2px 0 0; font-size: 14px; color: #404040">Inicio {{prog.start}}* <span style="color: #a91831">/</span> {{prog.count}}</p></div>
+<div style="display: flex; gap: 6px">
+<button type="button" onClick="{{prev}}" aria-label="Programa anterior" style="width: 44px; height: 44px; border-radius: 44px; border: 1.5px solid #202221; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#202221" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+<button type="button" onClick="{{next}}" aria-label="Programa siguiente" style="width: 44px; height: 44px; border-radius: 44px; border: 0; background: #a91831; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+</div>
+
+<!-- Carta a tu yo de 2028 (Open Day) -->
+<div style="position: absolute; right: 120px; top: 650px; width: 330px; z-index: 3">
+<p style="margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #404040; text-align: center">Carta a tu yo de 2028</p>
+<sc-if value="{{closed}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{open}}" aria-label="Abrir la carta" style="position: relative; width: 330px; height: 190px; border: 0; padding: 0; cursor: pointer; border-radius: 8px; background: #ece9e4; box-shadow: 0 18px 36px rgba(32,34,33,.14); overflow: hidden">
+<svg aria-hidden="true" width="330" height="190" viewBox="0 0 330 190" style="position: absolute; inset: 0"><path d="M0 0 L165 112 L330 0" fill="#e2ded7" stroke="#d6d1c9" stroke-width="1.5"></path></svg>
+<span style="position: absolute; left: 136px; top: 82px; width: 58px; height: 58px; border-radius: 58px; background: #a91831; box-shadow: 0 6px 14px rgba(169,24,49,.45); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="28" viewBox="217 140 275 455" fill="#fff"><path d="M481.8,435.18h-183.03c-5.44,0-9.840-4.41-9.84-9.84v-85.17c0-5.44,4.41-9.84,9.84-9.84h147.67c5.44,0,9.84-4.41,9.84-9.84v-39.75c0-5.44-4.41-9.84-9.84-9.84h-147.67c-5.44,0-9.84-4.41-9.84-9.84v-77.32c0-5.44,4.41-9.84,9.84-9.84h177.14c5.44,0,9.84-4.41,9.84-9.84v-40.31c0-5.44-4.41-9.84-9.84-9.84H226.87c-5.44,0-9.84,4.41-9.84,9.84V485.34c0,5.44,4.41,9.84,9.84,9.84h254.93c5.44,0,9.84-4.41,9.84-9.84v-40.31c0-5.44-4.41-9.84-9.84-9.84"></path><path d="M485.94,554.51H222.72c-3.13,0-5.69,2.56-5.69,5.7v28.87c0,3.13,2.56,5.7,5.69,5.7H485.94c3.13,0,5.7-2.56,5.7-5.7v-28.87c0-3.13-2.56-5.7-5.7-5.7"></path></svg></span>
+</button>
+</sc-if>
+<sc-if value="{{isOpen}}" hint-placeholder-val="{{ false }}">
+<div style="width: 330px; min-height: 190px; box-sizing: border-box; padding: 20px 22px; border-radius: 8px; background: #fff; box-shadow: 0 18px 36px rgba(32,34,33,.14)">
+<p style="margin: 0; font-family: 'OggText',Georgia,serif; font-style: italic; font-size: 19px; line-height: 1.45; color: #202221; min-height: 110px">{{typed}}</p>
+<a href="#" style="display: inline-block; margin-top: 10px; font-weight: 700; font-size: 14px">Reserva tu plaza en el Open Day →</a>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{splash}}" hint-placeholder-val="{{ false }}">
+<div class="sp" aria-hidden="true" onClick="{{skip}}">
+<p class="sp-l" style="position: absolute; top: 36px; left: 56px; margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.7)">Máster <span style="color: #e0425c">/</span> MBA <span style="color: #e0425c">/</span> Executive</p>
+<svg viewBox="0 0 370.4 127.12" width="900" height="309" role="img" aria-label="ENAE International Business School">
+<rect pathLength="1"  x="238.24" y="35.17" width="3.27" height="13.94" class="lg-s"/>
+<path pathLength="1"  d="m249.98,38.17c-1.51,0-2.54.76-3.07,2.2h-.06v-2.02h-3.06v10.75h3.15v-6.07c0-1.22.64-2.08,1.71-2.08s1.62.74,1.62,1.99v6.15h3.16v-6.89c0-2.54-1.24-4.05-3.45-4.05Z" class="lg-s"/>
+<path pathLength="1"  d="m259.41,35.98h-3.15v2.38h-1.33v2.53h1.33v5.28c0,2.11,1.01,2.97,3.55,2.97.62,0,1.08-.06,1.39-.14v-2.43c-.19.03-.38.05-.64.05-.77,0-1.15-.38-1.15-1.13v-4.59h1.79v-2.53h-1.79v-2.38Z" class="lg-s"/>
+<path pathLength="1"  d="m267.62,38.12c-3.01,0-4.92,2.19-4.92,5.66s1.89,5.56,5.02,5.56c2.57,0,4.39-1.41,4.69-3.61h-2.85c-.24.73-.93,1.18-1.8,1.18-1.18,0-1.99-.9-1.99-2.21v-.21h6.7v-.97c0-3.28-1.91-5.38-4.86-5.38Zm-1.81,4.4c.08-1.15.84-1.96,1.85-1.96s1.77.77,1.83,1.96h-3.69Z" class="lg-s"/>
+<path pathLength="1"  d="m277.37,40.37h-.06v-2.02h-3.06v10.75h3.15v-5.68c0-1.51.75-2.34,2.1-2.34.38,0,.76.07,1.02.19v-2.94c-.21-.08-.5-.14-.81-.14-1.18,0-1.99.73-2.34,2.16Z" class="lg-s"/>
+<path pathLength="1"  d="m288.22,38.17c-1.51,0-2.54.76-3.07,2.2h-.06v-2.02h-3.06v10.75h3.15v-6.07c0-1.22.64-2.08,1.71-2.08s1.62.74,1.62,1.99v6.15h3.16v-6.89c0-2.54-1.24-4.05-3.45-4.05Z" class="lg-s"/>
+<path pathLength="1"  d="m298.34,38.12c-2.68,0-4.43,1.44-4.51,3.61h2.84c.09-.67.67-1.16,1.52-1.16s1.47.47,1.47,1.35v.62l-2.32.16c-2.59.17-4.02,1.29-4.02,3.29s1.49,3.26,3.35,3.26c1.2,0,2.41-.61,2.95-1.69h.06v1.55h3.06v-7.36c0-2.16-1.75-3.62-4.4-3.62Zm1.32,7.11c0,.98-.86,1.64-1.88,1.64-.81,0-1.34-.43-1.34-1.11s.49-1.07,1.39-1.14l1.83-.14v.74Z" class="lg-s"/>
+<path pathLength="1"  d="m308.76,35.98h-3.15v2.38h-1.33v2.53h1.33v5.28c0,2.11,1.01,2.97,3.55,2.97.62,0,1.08-.06,1.39-.14v-2.43c-.19.03-.38.05-.64.05-.77,0-1.15-.38-1.15-1.13v-4.59h1.79v-2.53h-1.79v-2.38Z" class="lg-s"/>
+<path pathLength="1"  d="m314.02,34.08c-.89,0-1.62.72-1.62,1.69s.73,1.69,1.62,1.69,1.63-.71,1.63-1.69-.73-1.69-1.63-1.69Z" class="lg-s"/>
+<rect pathLength="1"  x="312.44" y="38.35" width="3.16" height="10.75" class="lg-s"/>
+<path pathLength="1"  d="m322.45,38.12c-3.08,0-5.05,2.12-5.05,5.6s1.92,5.61,5.05,5.61,5.05-2.05,5.05-5.61-1.96-5.6-5.05-5.6Zm0,8.69c-1.16,0-1.85-1.11-1.85-3.09s.7-3.08,1.85-3.08,1.85,1.15,1.85,3.08-.7,3.09-1.85,3.09Z" class="lg-s"/>
+<path pathLength="1"  d="m335.47,38.17c-1.51,0-2.54.76-3.07,2.2h-.06v-2.02h-3.06v10.75h3.15v-6.07c0-1.22.64-2.08,1.71-2.08s1.62.74,1.62,1.99v6.15h3.16v-6.89c0-2.54-1.24-4.05-3.45-4.05Z" class="lg-s"/>
+<path pathLength="1"  d="m345.59,38.12c-2.68,0-4.43,1.44-4.51,3.61h2.84c.09-.67.67-1.16,1.52-1.16s1.47.47,1.47,1.35v.62l-2.32.16c-2.59.17-4.02,1.29-4.02,3.29s1.49,3.26,3.35,3.26c1.2,0,2.41-.61,2.95-1.69h.06v1.55h3.06v-7.36c0-2.16-1.75-3.62-4.4-3.62Zm1.32,7.11c0,.98-.86,1.64-1.88,1.64-.81,0-1.34-.43-1.34-1.11s.49-1.07,1.39-1.14l1.83-.14v.74Z" class="lg-s"/>
+<rect pathLength="1"  x="352.13" y="34.47" width="3.15" height="14.64" class="lg-s"/>
+<path pathLength="1"  d="m245.79,63.05v-.08c1.43-.21,2.52-1.46,2.52-3.02,0-2.15-1.53-3.48-4.06-3.48h-6.01v13.94h6.17c2.75,0,4.5-1.57,4.5-4.02,0-1.86-1.38-3.26-3.12-3.34Zm-4.28-4.07h1.88c1.1,0,1.74.58,1.74,1.56s-.7,1.61-1.9,1.61h-1.72v-3.17Zm1.98,8.92h-1.98v-3.59h1.96c1.35,0,2.12.64,2.12,1.78s-.76,1.82-2.1,1.82Z" class="lg-s"/>
+<path pathLength="1"  d="m257.05,65.73c0,1.24-.65,2.08-1.67,2.08s-1.66-.7-1.66-2v-6.14h-3.15v6.9c0,2.53,1.49,4.04,3.63,4.04,1.49,0,2.44-.81,2.88-2.21h.06v2.03h3.07v-10.75h-3.16v6.07Z" class="lg-s"/>
+<path pathLength="1"  d="m268.34,64.07l-2.05-.46c-.76-.17-1.14-.47-1.14-.91,0-.57.53-.95,1.33-.95.91,0,1.5.49,1.52,1.27h2.88c-.02-2.2-1.7-3.58-4.37-3.58s-4.4,1.35-4.4,3.49c0,1.63,1.02,2.73,2.96,3.18l1.86.42c.79.18,1.1.44,1.1.88,0,.58-.53.93-1.42.93-.95,0-1.57-.47-1.66-1.29h-3.06c.13,2.18,1.82,3.6,4.67,3.6s4.6-1.42,4.6-3.63c0-1.62-.84-2.49-2.81-2.95Z" class="lg-s"/>
+<path pathLength="1"  d="m274.44,55.39c-.89,0-1.62.72-1.62,1.69s.73,1.69,1.62,1.69,1.63-.71,1.63-1.69-.73-1.69-1.63-1.69Z" class="lg-s"/>
+<rect pathLength="1"  x="272.86" y="59.66" width="3.16" height="10.75" class="lg-s"/>
+<path pathLength="1"  d="m284.33,59.48c-1.51,0-2.54.76-3.07,2.2h-.06v-2.02h-3.06v10.75h3.15v-6.07c0-1.22.64-2.08,1.71-2.08s1.62.74,1.62,1.99v6.15h3.16v-6.89c0-2.54-1.24-4.05-3.45-4.05Z" class="lg-s"/>
+<path pathLength="1"  d="m294.43,59.43c-3.01,0-4.92,2.19-4.92,5.66s1.89,5.56,5.02,5.56c2.57,0,4.39-1.41,4.69-3.61h-2.85c-.24.73-.93,1.18-1.8,1.18-1.18,0-1.99-.9-1.99-2.21v-.21h6.7v-.97c0-3.28-1.9-5.38-4.86-5.38Zm-1.81,4.4c.08-1.15.84-1.96,1.85-1.96s1.77.77,1.83,1.96h-3.69Z" class="lg-s"/>
+<path pathLength="1"  d="m307.1,64.07l-2.05-.46c-.77-.17-1.14-.47-1.14-.91,0-.57.53-.95,1.33-.95.91,0,1.49.49,1.52,1.27h2.89c-.02-2.2-1.7-3.58-4.37-3.58s-4.4,1.35-4.4,3.49c0,1.63,1.02,2.73,2.96,3.18l1.86.42c.79.18,1.1.44,1.1.88,0,.58-.53.93-1.42.93-.95,0-1.57-.47-1.67-1.29h-3.06c.13,2.18,1.82,3.6,4.67,3.6s4.6-1.42,4.6-3.63c0-1.62-.84-2.49-2.81-2.95Z" class="lg-s"/>
+<path pathLength="1"  d="m317.66,64.07l-2.05-.46c-.77-.17-1.14-.47-1.14-.91,0-.57.53-.95,1.33-.95.91,0,1.5.49,1.52,1.27h2.88c-.02-2.2-1.7-3.58-4.37-3.58s-4.4,1.35-4.4,3.49c0,1.63,1.02,2.73,2.96,3.18l1.86.42c.79.18,1.1.44,1.1.88,0,.58-.53.93-1.42.93-.95,0-1.57-.47-1.67-1.29h-3.06c.13,2.18,1.82,3.6,4.67,3.6s4.6-1.42,4.6-3.63c0-1.62-.84-2.49-2.81-2.95Z" class="lg-s"/>
+<path pathLength="1"  d="m245.32,84.52l-1.67-.34c-1.34-.3-1.91-.71-1.91-1.47,0-.85.76-1.41,1.9-1.41s2.04.61,2.1,1.62h3.01c-.04-2.62-1.93-4.31-5.15-4.31-2.97,0-5.11,1.74-5.11,4.44,0,2.12,1.22,3.51,3.59,4l1.68.36c1.46.33,2,.7,2,1.48,0,.84-.83,1.46-2.1,1.46s-2.2-.64-2.32-1.6h-3.11c.04,2.71,2.06,4.28,5.33,4.28s5.42-1.77,5.42-4.54c0-2.2-1.14-3.45-3.68-3.98Z" class="lg-s"/>
+<path pathLength="1"  d="m255.6,90.41c-1.17,0-1.86-1.06-1.86-2.99s.7-3,1.86-3c.96,0,1.6.72,1.71,1.84h2.89c-.09-2.66-1.89-4.44-4.66-4.44-3.07,0-5,2.14-5,5.6s1.92,5.61,5.01,5.61c2.77,0,4.55-1.67,4.65-4.38h-2.9c-.12,1.12-.75,1.76-1.71,1.76Z" class="lg-s"/>
+<path pathLength="1"  d="m268.23,81.86c-1.51,0-2.58.76-3.11,2.2h-.06v-5.9h-3.09v14.64h3.15v-6.06c0-1.23.63-2.09,1.74-2.09s1.65.76,1.65,2v6.14h3.16v-6.88c0-2.54-1.24-4.06-3.45-4.06Z" class="lg-s"/>
+<path pathLength="1"  d="m278.46,81.81c-3.08,0-5.05,2.12-5.05,5.6s1.92,5.61,5.05,5.61,5.05-2.05,5.05-5.61-1.96-5.6-5.05-5.6Zm0,8.69c-1.16,0-1.85-1.11-1.85-3.09s.7-3.08,1.85-3.08,1.85,1.15,1.85,3.08-.7,3.09-1.85,3.09Z" class="lg-s"/>
+<path pathLength="1"  d="m290.02,81.81c-3.08,0-5.05,2.12-5.05,5.6s1.92,5.61,5.05,5.61,5.05-2.05,5.05-5.61-1.96-5.6-5.05-5.6Zm0,8.69c-1.16,0-1.85-1.11-1.85-3.09s.7-3.08,1.85-3.08,1.85,1.15,1.85,3.08-.7,3.09-1.85,3.09Z" class="lg-s"/>
+<rect pathLength="1"  x="296.9" y="78.16" width="3.15" height="14.64" class="lg-s"/>
+<path pathLength="1"  d="m55.59,83.87h-27.97c-.83,0-1.5-.67-1.5-1.5v-13.02c0-.83.67-1.5,1.5-1.5h22.57c.83,0,1.5-.67,1.5-1.5v-6.07c0-.83-.67-1.5-1.5-1.5h-22.57c-.83,0-1.5-.67-1.5-1.5v-11.82c0-.83.67-1.5,1.5-1.5h27.07c.83,0,1.5-.67,1.5-1.5v-6.16c0-.83-.67-1.5-1.5-1.5H16.63c-.83,0-1.5.67-1.5,1.5v55.26c0,.83.67,1.5,1.5,1.5h38.96c.83,0,1.5-.67,1.5-1.5v-6.16c0-.83-.67-1.5-1.5-1.5Z" class="lg-b"/>
+<path pathLength="1"  d="m61.09,93.04h7.44c.83,0,1.5-.67,1.5-1.5v-36.16c0-1.53,2.01-2.08,2.79-.77l22.61,37.71c.27.45.76.73,1.29.73h8.18c.83,0,1.5-.67,1.5-1.5v-55.26c0-.83-.67-1.5-1.5-1.5h-7.44c-.83,0-1.5.67-1.5,1.5v33.5c0,1.53-2.01,2.08-2.79.77l-20.99-35.05c-.27-.45-.76-.73-1.29-.73h-9.8c-.83,0-1.5.67-1.5,1.5v55.26c0,.83.67,1.5,1.5,1.5Z" class="lg-b"/>
+<path pathLength="1"  d="m141.3,35.76c-.22-.59-.78-.99-1.41-.99h-9.16c-.63,0-1.19.39-1.41.98l-20.33,55.26c-.36.98.37,2.02,1.41,2.02h8.04c.64,0,1.2-.4,1.42-1l3.97-11.19c.21-.6.78-1,1.42-1h19.58c.64,0,1.2.4,1.42,1l3.97,11.19c.21.6.78,1,1.42,1h8.49c1.05,0,1.77-1.04,1.41-2.02l-20.24-55.26Zm-.46,35.09h-11.6c-1.03,0-1.75-1-1.43-1.98l5.83-17.6c.46-1.38,2.41-1.37,2.86,0l5.77,17.6c.32.97-.41,1.97-1.43,1.97Z" class="lg-b"/>
+<path pathLength="1"  d="m204.58,83.87h-27.97c-.83,0-1.5-.67-1.5-1.5v-13.02c0-.83.67-1.5,1.5-1.5h22.57c.83,0,1.5-.67,1.5-1.5v-6.07c0-.83-.67-1.5-1.5-1.5h-22.57c-.83,0-1.5-.67-1.5-1.5v-11.82c0-.83.67-1.5,1.5-1.5h27.07c.83,0,1.5-.67,1.5-1.5v-6.16c0-.83-.67-1.5-1.5-1.5h-38.06c-.83,0-1.5.67-1.5,1.5v55.26c0,.83.67,1.5,1.5,1.5h38.96c.83,0,1.5-.67,1.5-1.5v-6.16c0-.83-.67-1.5-1.5-1.5Z" class="lg-b"/>
+<rect pathLength="1"  x="223.23" y="34.76" width="1.57" height="58.28" rx=".33" ry=".33" class="lg-b"/>
+</svg>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"paper":{"editor":"color","default":"#f4f2ef","options":["#f4f2ef","#ffffff","#dee5ec"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { i: 0, open: false, n: 0, skipped: true }; }
+  componentDidMount() {
+    const mm = (q) => window.matchMedia && window.matchMedia(q).matches;
+    this.spotOk = mm('(hover: hover) and (pointer: fine)') && !mm('(prefers-reduced-motion: reduce)');
+    this.spotT = setTimeout(() => { this.spotReady = true; }, 1200);
+  }
+  componentWillUnmount() { clearInterval(this.t); clearTimeout(this.spotT); }
+  move(e) {
+    const el = this.root;
+    if (!el || !this.spotOk) return;
+    const r = el.getBoundingClientRect(), k = r.width / 1440;
+    const x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k;
+    el.style.setProperty('--cx', x + 'px'); el.style.setProperty('--cy', y + 'px');
+    el.setAttribute('data-c', '1');
+    const lk = e.target && e.target.closest && e.target.closest('a, button') ? '1' : '0';
+    if (el.getAttribute('data-l') !== lk) el.setAttribute('data-l', lk);
+    if (!(this.spotReady || this.state.skipped)) return;
+    el.style.setProperty('--px', (x / 720 - 1).toFixed(3)); el.style.setProperty('--py', (y / 450 - 1).toFixed(3));
+    if (!this.spotOn) { this.spotOn = true; el.style.transition = 'none'; el.style.setProperty('--sx', x + 'px'); el.style.setProperty('--sy', y + 'px'); void el.offsetWidth; el.style.transition = ''; el.style.setProperty('--sr', '70px'); }
+    el.style.setProperty('--sx', x + 'px'); el.style.setProperty('--sy', y + 'px');
+  }
+  leave() {
+    const el = this.root; if (!el) return;
+    el.style.setProperty('--sr', '0px'); el.style.setProperty('--px', '0'); el.style.setProperty('--py', '0');
+    el.setAttribute('data-c', '0'); this.spotOn = false;
+  }
+  openLetter() {
+    const full = this.letter;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { this.setState({ open: true, n: full.length }); return; }
+    this.setState({ open: true, n: 0 });
+    clearInterval(this.t);
+    this.t = setInterval(() => {
+      if (this.state.n >= full.length) { clearInterval(this.t); return; }
+      this.setState({ n: this.state.n + 1 });
+    }, 38);
+  }
+  renderVals() {
+    this.letter = 'Querido yo de 2028: hoy dirijo el equipo con el que soñaba. Todo empezó una tarde en Espinardo, el día que decidí dar el paso.';
+    const P = [
+      { name: 'Máster en IA y Data Science', cover_t: 'IA &\nDATA\nSCIENCE', start: '14.10.2027', cover: '#202221', spine: '#a91831', ink: '#ffffff' },
+      { name: 'Máster en Marketing Digital e IA', cover_t: 'MARKETING\nDIGITAL\n+ IA', start: '14.10.2027', cover: '#a91831', spine: '#6e0f20', ink: '#ffffff' },
+      { name: 'Global Executive MBA', cover_t: 'GLOBAL\nEXECUTIVE\nMBA', start: '20.09.2027', cover: '#dee5ec', spine: '#a91831', ink: '#a91831' },
+      { name: 'Máster en Finanzas y Fintech', cover_t: 'FINANZAS\n& FINTECH', start: '15.10.2027', cover: '#ffffff', spine: '#202221', ink: '#202221' }
+    ];
+    const s = this.state;
+    const prog = { ...P[s.i], count: '0' + (s.i + 1) + ' / 0' + P.length };
+    return {
+      splash: !this.state.skipped, skip: () => this.setState({ skipped: true }),
+      rootRef: (el) => { this.root = el; },
+      onMove: (e) => this.move(e),
+      onLeave: () => this.leave(),
+      paper: this.props.paper ?? '#f4f2ef',
+      prog,
+      prev: () => this.setState({ i: (s.i + P.length - 1) % P.length }),
+      next: () => this.setState({ i: (s.i + 1) % P.length }),
+      closed: !s.open, isOpen: s.open,
+      open: () => this.openLetter(),
+      typed: this.letter.slice(0, s.n)
+    };
+  }
+}
+</script>
+</body>
+</html>

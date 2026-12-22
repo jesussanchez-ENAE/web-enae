@@ -9,7 +9,7 @@ body.has-menu-v4 .portada-elias.portada {
   min-height: auto;
 }
 .portada-elias {
-  background: var(--blanco);
+  background: var(--papel);
   color: var(--tinta);
   position: relative;
   overflow: clip;
@@ -75,7 +75,7 @@ body.has-menu-v4 .portada-elias.portada {
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  height: calc(100% - 4cqw);
+  height: calc((100% - 4cqw) * var(--talla, 1));
   width: auto;
   max-width: none;
   pointer-events: none;
@@ -84,6 +84,12 @@ body.has-menu-v4 .portada-elias.portada {
   filter: drop-shadow(-12px 18px 24px rgba(32, 34, 33, .22)) drop-shadow(0 2px 2px rgba(32, 34, 33, .12));
 }
 .he-portrait.is-activa { opacity: 1; }
+/* Relevo cada 10 s (js/portada.js): la que sale se aparta y la nueva llega un instante después, para que no se vean dos siluetas */
+.en-relevo .he-portrait { translate: -20px 0; transition: opacity .5s ease, translate .7s var(--sale); }
+.en-relevo .he-portrait.is-activa { translate: 0 0; animation: he-relevo .9s var(--sale) .3s both; }
+@keyframes he-relevo { from { opacity: 0; translate: 24px 0; } to { opacity: 1; translate: 0 0; } }
+.he-pausa { position: absolute; z-index: 4; right: 12px; bottom: 12px; }
+.he-pausa[hidden] { display: none; }
 
 /* Columna editorial izquierda */
 .he-intro { grid-area: intro; position: relative; z-index: 3; }
@@ -355,8 +361,10 @@ body.has-menu-v4 .portada-elias.portada {
     bottom: 0;
     left: 46%;
     transform: translateX(-50%);
-    height: clamp(512px, 90%, 624px);
+    height: calc(clamp(512px, 90%, 624px) * var(--talla, 1));
   }
+
+  .he-pausa { right: auto; left: 62%; bottom: 88px; }
 
   .he-intro {
     position: absolute;

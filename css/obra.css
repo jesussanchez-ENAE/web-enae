@@ -16,7 +16,8 @@
   --granate-hondo: #7d1124;
   --tinta: #202221;
   --vegetal: #dee5ec;
-  --blanco: #ffffff;
+  --blanco: #ffffff;   /* texto sobre granate y tinta, tarjetas y campos; no es fondo de página */
+  --papel: #f4f6f8;    /* fondo de página: blanco suavizado con el azul gris de marca */
   --tinta-75: #404040;
   --gris-medio: #999999;
   --tinta-suave: #404040;
@@ -49,7 +50,7 @@
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 136px; }
 body {
-  margin: 0; background: var(--blanco); color: var(--tinta);
+  margin: 0; background: var(--papel); color: var(--tinta);
   font: 300 16px/1.5 var(--f-texto);
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;

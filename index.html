@@ -57,6 +57,7 @@
   <defs>
     <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M15 16l4-4M15 8l4 4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-sonar" viewBox="0 0 24 24"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.4-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5Z" fill="currentColor"/></symbol>
+<symbol id="i-pausa" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></symbol>
 <symbol id="i-parar" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.6" fill="currentColor"/></symbol>
 <symbol id="i-flecha-izq" viewBox="0 0 24 24"><path d="M5 12h14M5 12l4 4M5 12l4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-externo" viewBox="0 0 24 24"><path d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6M11 13l9-9M15 4h5v5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -183,7 +184,18 @@
             decoding="async"
             class="he-portrait is-activa"
           >
+          <img
+            data-src="img/hero-alumna-enae-2.webp"
+            alt="Estudiante con la carpeta granate de ENAE, mirando hacia arriba"
+            width="493"
+            height="886"
+            decoding="async"
+            class="he-portrait"
+            style="--talla: .92"
+            aria-hidden="true"
+          >
         </div>
+        <button type="button" class="he-mini-btn he-pausa" id="he-pausa" aria-label="Pausar el cambio de foto" hidden><svg aria-hidden="true"><use href="#i-pausa"/></svg></button>
       </div>
 
       <!-- Columna editorial izquierda -->
@@ -1046,6 +1058,7 @@
 <script defer src="js/catalogo.js"></script>
 <script defer src="js/obra.js"></script>
 <script defer src="js/la-e.js"></script>
+<script defer src="js/portada.js"></script>
 <script defer src="js/capitulos.js"></script>
 <script defer src="js/studio-sync.js"></script>
 <script type="module" src="js/movimiento.js"></script>

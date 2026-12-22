@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Home ENAE · dirección A</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'SFUIDisplay';src:url('ASSET:SFUIDisplay-Black.otf') format('opentype');font-weight:900;font-display:swap}
+@font-face{font-family:'OpenSans';src:url('ASSET:OpenSans-Light.ttf') format('truetype');font-weight:300;font-display:swap}
+@font-face{font-family:'OpenSans';src:url('ASSET:OpenSans-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'OpenSans';src:url('ASSET:OpenSans-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+@font-face{font-family:'OggText';src:url('ASSET:OggText-BoldItalic.otf') format('opentype');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:'OggText';src:url('ASSET:OggText-BookItalic.otf') format('opentype');font-weight:400;font-style:italic;font-display:swap}
+body{margin:0}
+a{color:#a91831}a:hover{color:#7d1124}
+:focus-visible{outline:3px solid #a91831;outline-offset:3px}
+.sl{transition:clip-path 1.2s cubic-bezier(.76,0,.24,1),transform 1.2s cubic-bezier(.76,0,.24,1)}
+.tg{transition:transform 1.1s cubic-bezier(.76,0,.24,1),opacity 1.1s cubic-bezier(.76,0,.24,1)}
+.ob:hover{background:rgba(255,255,255,.3)}
+.th:hover{transform:scale(1.06)}
+.wl{transition:transform .9s cubic-bezier(.76,0,.24,1),opacity .35s ease,font-size .6s cubic-bezier(.76,0,.24,1)}.wl:hover{opacity:1!important}
+.wr{transition:transform .9s cubic-bezier(.76,0,.24,1)}
+.trk{transition:transform 1.1s cubic-bezier(.76,0,.24,1)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk{animation:tick 40s linear infinite}
+.cd:hover .ar{background:#a91831}
+@media (prefers-reduced-motion:reduce){.sl,.tg,.trk,.wl,.wr{transition:none}.tk{animation:none}}
+</style>
+</helmet>
+<div ref="{{stageRef}}" onScroll="{{onScroll}}" style="width: 100vw; height: 100vh; overflow-x: hidden; overflow-y: auto; scroll-behavior: smooth; background: #202221; outline: none">
+<div style="position: relative; width: {{sw}}; zoom: {{zoom}}; overflow: hidden; font-family: 'OpenSans',Arial,sans-serif; font-weight: 300; color: #202221">
+<div style="display: flex; flex-direction: column">
+<div style="height: {{ph}}; flex-shrink: 0; display: flex; flex-direction: column; justify-content: center; background: {{heroBg}}; transition: background .5s; overflow: hidden">
+<div style="width: 1440px; margin: 0 auto">
+<!-- 1 · Hero con intro -->
+<dc-import name="HeroEditorial" hint-size="1440px,900px"></dc-import>
+</div>
+</div>
+<div style="height: {{ph}}; flex-shrink: 0; display: flex; flex-direction: column; justify-content: flex-start; background: #202221; overflow: hidden">
+<div style="width: 1440px; margin: 0 auto; flex: 1; display: flex; flex-direction: column">
+<!-- 2 · Franja de confianza (ticker) -->
+<div aria-label="Rankings y acreditaciones" style="overflow: hidden; border-top: 1.5px solid #202221; border-bottom: 1.5px solid #202221; background: #f4f2ef">
+<div class="tk" style="display: flex; width: max-content; gap: 56px; padding: 22px 0; font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap">
+<span>QS Stars 5★</span><span style="color: #a91831">/</span><span>2.º de España en International Trade · QS</span><span style="color: #a91831">/</span><span>Forbes · mejores escuelas de negocios</span><span style="color: #a91831">/</span><span>Guía MBA El Mundo 2025</span><span style="color: #a91831">/</span><span>AACSB* · AENOR · CLADEA</span><span style="color: #a91831">/</span>
+<span aria-hidden="true">QS Stars 5★</span><span aria-hidden="true" style="color: #a91831">/</span><span aria-hidden="true">2.º de España en International Trade · QS</span><span aria-hidden="true" style="color: #a91831">/</span><span aria-hidden="true">Forbes · mejores escuelas de negocios</span><span aria-hidden="true" style="color: #a91831">/</span><span aria-hidden="true">Guía MBA El Mundo 2025</span><span aria-hidden="true" style="color: #a91831">/</span><span aria-hidden="true">AACSB* · AENOR · CLADEA</span><span aria-hidden="true" style="color: #a91831">/</span>
+</div>
+</div>
+<!-- 3 · Áreas: carrusel órbita -->
+<section aria-roledescription="carrusel" aria-label="Áreas de formación" style="position: relative; flex: 1 0 834px; overflow: hidden; background: #202221; color: #fff">
+<div class="sl" role="img" aria-label="Imagen del área Agronegocios" style="position: absolute; inset: 0; background: #202221 url('ASSET:agro.webp') center / cover no-repeat; clip-path: {{s0.clip}}; z-index: {{s0.z}}; transform: {{s0.tf}}; display: flex; align-items: flex-start; justify-content: flex-end; padding: 32px 56px; box-sizing: border-box; color: rgba(255,255,255,.55); font-size: 14px; font-weight: 700"><span style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(32,34,33,.7) 0%, rgba(32,34,33,.25) 55%, rgba(32,34,33,.05) 100%)"></span></div>
+<div class="sl" role="img" aria-label="Imagen del área Marketing y ventas" style="position: absolute; inset: 0; background: #202221 url('ASSET:marketing.webp') center / cover no-repeat; clip-path: {{s1.clip}}; z-index: {{s1.z}}; transform: {{s1.tf}}; display: flex; align-items: flex-start; justify-content: flex-end; padding: 32px 56px; box-sizing: border-box; color: rgba(255,255,255,.55); font-size: 14px; font-weight: 700"><span style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(32,34,33,.7) 0%, rgba(32,34,33,.25) 55%, rgba(32,34,33,.05) 100%)"></span></div>
+<div class="sl" role="img" aria-label="Imagen del área Dirección de empresas" style="position: absolute; inset: 0; background: #202221 url('ASSET:direccion.webp') center / cover no-repeat; clip-path: {{s2.clip}}; z-index: {{s2.z}}; transform: {{s2.tf}}; display: flex; align-items: flex-start; justify-content: flex-end; padding: 32px 56px; box-sizing: border-box; color: rgba(255,255,255,.55); font-size: 14px; font-weight: 700"><span style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(32,34,33,.7) 0%, rgba(32,34,33,.25) 55%, rgba(32,34,33,.05) 100%)"></span></div>
+<div class="sl" role="img" aria-label="Imagen del área Finanzas" style="position: absolute; inset: 0; background: #202221 url('ASSET:finanzas.webp') center / cover no-repeat; clip-path: {{s3.clip}}; z-index: {{s3.z}}; transform: {{s3.tf}}; display: flex; align-items: flex-start; justify-content: flex-end; padding: 32px 56px; box-sizing: border-box; color: rgba(255,255,255,.55); font-size: 14px; font-weight: 700"><span style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(32,34,33,.7) 0%, rgba(32,34,33,.25) 55%, rgba(32,34,33,.05) 100%)"></span></div>
+<div class="sl" role="img" aria-label="Imagen del área Legal y fiscal" style="position: absolute; inset: 0; background: #202221 url('ASSET:legal-fiscal.webp') center / cover no-repeat; clip-path: {{s4.clip}}; z-index: {{s4.z}}; transform: {{s4.tf}}; display: flex; align-items: flex-start; justify-content: flex-end; padding: 32px 56px; box-sizing: border-box; color: rgba(255,255,255,.55); font-size: 14px; font-weight: 700"><span style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(32,34,33,.7) 0%, rgba(32,34,33,.25) 55%, rgba(32,34,33,.05) 100%)"></span></div>
+<div class="sl" role="img" aria-label="Imagen del área Operaciones" style="position: absolute; inset: 0; background: #202221 url('ASSET:logistica.webp') center / cover no-repeat; clip-path: {{s5.clip}}; z-index: {{s5.z}}; transform: {{s5.tf}}; display: flex; align-items: flex-start; justify-content: flex-end; padding: 32px 56px; box-sizing: border-box; color: rgba(255,255,255,.55); font-size: 14px; font-weight: 700"><span style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(32,34,33,.7) 0%, rgba(32,34,33,.25) 55%, rgba(32,34,33,.05) 100%)"></span></div>
+<div class="sl" role="img" aria-label="Imagen del área Riesgos" style="position: absolute; inset: 0; background: #202221 url('ASSET:riesgos.webp') center / cover no-repeat; clip-path: {{s6.clip}}; z-index: {{s6.z}}; transform: {{s6.tf}}; display: flex; align-items: flex-start; justify-content: flex-end; padding: 32px 56px; box-sizing: border-box; color: rgba(255,255,255,.55); font-size: 14px; font-weight: 700"><span style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(32,34,33,.7) 0%, rgba(32,34,33,.25) 55%, rgba(32,34,33,.05) 100%)"></span></div>
+<div class="sl" role="img" aria-label="Imagen del área Personas y RR. HH." style="position: absolute; inset: 0; background: #202221 url('ASSET:personas-rrhh.webp') center / cover no-repeat; clip-path: {{s7.clip}}; z-index: {{s7.z}}; transform: {{s7.tf}}; display: flex; align-items: flex-start; justify-content: flex-end; padding: 32px 56px; box-sizing: border-box; color: rgba(255,255,255,.55); font-size: 14px; font-weight: 700"><span style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(32,34,33,.7) 0%, rgba(32,34,33,.25) 55%, rgba(32,34,33,.05) 100%)"></span></div>
+<div class="sl" role="img" aria-label="Imagen del área Tecnología y datos" style="position: absolute; inset: 0; background: #202221 url('ASSET:tecnologia.webp') center / cover no-repeat; clip-path: {{s8.clip}}; z-index: {{s8.z}}; transform: {{s8.tf}}; display: flex; align-items: flex-start; justify-content: flex-end; padding: 32px 56px; box-sizing: border-box; color: rgba(255,255,255,.55); font-size: 14px; font-weight: 700"><span style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(32,34,33,.7) 0%, rgba(32,34,33,.25) 55%, rgba(32,34,33,.05) 100%)"></span></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 10; pointer-events: none; background: radial-gradient(90% 70% at 0% 100%, rgba(0,0,0,.6), transparent 60%)"></div>
+
+<!-- Rueda de áreas -->
+<div style="position: absolute; right: -120px; top: {{wcy}}; width: 0; height: 0; z-index: 11">
+<div aria-hidden="true" style="position: absolute; left: -480px; top: -480px; width: 960px; height: 960px; border-radius: 50%; background: rgba(32,34,33,.42); -webkit-backdrop-filter: blur(16px) saturate(1.1); backdrop-filter: blur(16px) saturate(1.1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), -30px 0 80px rgba(0,0,0,.25)"></div>
+<svg aria-hidden="true" width="960" height="960" viewBox="-480 -480 960 960" style="position: absolute; left: -480px; top: -480px; overflow: visible">
+<g class="wr" stroke="rgba(255,255,255,.35)" stroke-width="1.2" style="transform: rotate({{wrot}})"><line x1="-452" y1="0" x2="-436" y2="0" transform="rotate(0)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(5)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(10)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(15)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(20)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(25)"></line><line x1="-452" y1="0" x2="-436" y2="0" transform="rotate(30)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(35)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(40)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(45)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(50)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(55)"></line><line x1="-452" y1="0" x2="-436" y2="0" transform="rotate(60)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(65)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(70)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(75)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(80)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(85)"></line><line x1="-452" y1="0" x2="-436" y2="0" transform="rotate(90)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(95)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(100)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(105)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(110)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(115)"></line><line x1="-452" y1="0" x2="-436" y2="0" transform="rotate(120)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(125)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(130)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(135)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(140)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(145)"></line><line x1="-452" y1="0" x2="-436" y2="0" transform="rotate(150)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(155)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(160)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(165)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(170)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(175)"></line><line x1="-452" y1="0" x2="-436" y2="0" transform="rotate(180)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(185)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(190)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(195)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(200)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(205)"></line><line x1="-452" y1="0" x2="-436" y2="0" transform="rotate(210)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(215)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(220)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(225)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(230)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(235)"></line><line x1="-452" y1="0" x2="-436" y2="0" transform="rotate(240)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(245)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(250)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(255)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(260)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(265)"></line><line x1="-452" y1="0" x2="-436" y2="0" transform="rotate(270)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(275)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(280)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(285)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(290)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(295)"></line><line x1="-452" y1="0" x2="-436" y2="0" transform="rotate(300)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(305)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(310)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(315)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(320)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(325)"></line><line x1="-452" y1="0" x2="-436" y2="0" transform="rotate(330)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(335)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(340)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(345)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(350)"></line><line x1="-452" y1="0" x2="-444" y2="0" transform="rotate(355)"></line></g>
+<circle r="410" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1"></circle>
+<line x1="-480" y1="0" x2="-432" y2="0" stroke="#fff" stroke-width="1.5"></line>
+<circle cx="-480" cy="0" r="17" fill="rgba(32,34,33,.6)" stroke="rgba(255,255,255,.3)" stroke-width="1.5"></circle>
+<circle cx="-480" cy="0" r="17" fill="none" stroke="#e0425c" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="106.8" stroke-dashoffset="{{ringOffset}}" transform="rotate(-90 -480 0)"></circle>
+<circle cx="-480" cy="0" r="5" fill="#fff"></circle>
+</svg>
+<sc-for list="{{wheel}}" as="w" hint-placeholder-count="6">
+<button class="wl" type="button" onClick="{{w.go}}" aria-label="Ver el área {{w.label}}" aria-current="{{w.cur}}" tabIndex="{{w.tab}}" style="position: absolute; left: 0; top: 0; transform: {{w.tf}}; opacity: {{w.op}}; font-size: {{w.fs}}; font-weight: 800; letter-spacing: -0.01em; color: #fff; background: none; border: 0; padding: 6px 0; cursor: pointer; white-space: nowrap; font-family: inherit">{{w.label}}</button>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 72px; right: 72px; bottom: 56px; z-index: 13; display: flex; justify-content: flex-start; align-items: flex-end; gap: 56px">
+<div style="max-width: 640px">
+<p style="margin: 0 0 14px; font-size: 14px; font-weight: 700; letter-spacing: .14em">{{count}} <span style="opacity: .6">· ÁREAS DE FORMACIÓN</span></p>
+<h2 style="margin: 0; font-family: 'SFUIDisplay','Arial Black',sans-serif; font-weight: 900; font-size: 104px; line-height: .95; letter-spacing: -0.045em">{{cur.title}}</h2>
+<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.5; opacity: .9">{{cur.caption}}</p>
+<div style="display: flex; gap: 8px; margin-top: 16px"><sc-for list="{{chips}}" as="c" hint-placeholder-count="3"><span style="padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.45); font-size: 13px; font-weight: 700; letter-spacing: .04em">{{c}}</span></sc-for></div>
+<a href="#" style="display: inline-block; margin-top: 18px; color: #fff; font-weight: 700; font-size: 16px">Ver los programas del área →</a>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<button class="ob" type="button" onClick="{{prev}}" aria-label="Área anterior" style="width: 48px; height: 48px; border-radius: 48px; border: 0; background: rgba(255,255,255,.15); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 4 6 9l5 5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button class="ob" type="button" onClick="{{next}}" aria-label="Área siguiente" style="width: 48px; height: 48px; border-radius: 48px; border: 0; background: rgba(255,255,255,.15); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="m7 4 5 5-5 5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+</div>
+<p aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Área {{cur.n}} de 9: {{cur.title}}</p>
+</section>
+</div>
+</div>
+<div style="height: {{ph}}; flex-shrink: 0; display: flex; flex-direction: column; justify-content: center; background: #f4f2ef; overflow: hidden">
+<div style="width: 1440px; margin: 0 auto">
+<!-- 4 · Programas -->
+<section style="padding: 40px 72px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px">
+<h2 style="margin: 0; line-height: .9"><span style="display: block; font-family: 'SFUIDisplay','Arial Black',sans-serif; font-weight: 900; font-size: 120px; letter-spacing: -0.045em; color: #a91831">PROGRAMAS</span><span style="display: block; margin-left: 280px; font-family: 'OggText',Georgia,serif; font-style: italic; font-size: 84px">para 2027</span></h2>
+<div role="group" aria-label="Tipo de programa" style="display: flex; gap: 8px; padding-bottom: 12px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; border: 1.5px solid #202221; cursor: pointer; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="margin-top: 56px; border-top: 1.5px solid #202221">
+<sc-for list="{{programs}}" as="p" hint-placeholder-count="6">
+<a class="cd" href="#" style="display: grid; grid-template-columns: 64px 190px minmax(0, 1fr) 240px 130px 56px; align-items: center; gap: 24px; padding: 22px 0; border-bottom: 1px solid #c9c5bf; text-decoration: none; color: #202221">
+<span style="font-family: 'SFUIDisplay','Arial Black',sans-serif; font-weight: 900; font-size: 28px; color: #a91831">{{p.num}}</span>
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #404040">{{p.area}}</span>
+<span style="font-size: 24px; font-weight: 700; line-height: 1.2">{{p.name}}</span>
+<span style="font-size: 15px"><span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #404040">Modalidad</span>{{p.mod}}</span>
+<span style="font-size: 15px"><span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #404040">Inicio*</span>{{p.start}}</span>
+<span class="ar" aria-hidden="true" style="width: 48px; height: 48px; border-radius: 48px; background: #202221; display: flex; align-items: center; justify-content: center; transition: background .3s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></span>
+</a>
+</sc-for>
+</div>
+<p style="margin: 28px 0 0; font-size: 15px; color: #404040">Todos los másteres: 60 créditos ECTS. Precio: [pendiente de validar]. <a href="#" style="font-weight: 700">Ver toda la oferta →</a></p>
+</section>
+</div>
+</div>
+<div style="height: {{ph}}; flex-shrink: 0; display: flex; flex-direction: column; justify-content: center; background: #f4f2ef; overflow: hidden">
+<div style="width: 1440px; margin: 0 auto">
+<div style="background: #a91831"><section aria-label="ENAE en cifras" style="background: #a91831; color: #fff; padding: 72px">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px">
+<div><p style="margin: 0; font-family: 'SFUIDisplay','Arial Black',sans-serif; font-weight: 900; font-size: 96px; line-height: 1; letter-spacing: -0.04em">+35</p><p style="margin: 12px 0 0; font-family: 'OggText',Georgia,serif; font-style: italic; font-size: 24px">años formando directivos</p></div>
+<div><p style="margin: 0; font-family: 'SFUIDisplay','Arial Black',sans-serif; font-weight: 900; font-size: 96px; line-height: 1; letter-spacing: -0.04em">+13.000</p><p style="margin: 12px 0 0; font-family: 'OggText',Georgia,serif; font-style: italic; font-size: 24px">alumnos formados</p></div>
+<div><p style="margin: 0; font-family: 'SFUIDisplay','Arial Black',sans-serif; font-weight: 900; font-size: 96px; line-height: 1; letter-spacing: -0.04em">52</p><p style="margin: 12px 0 0; font-family: 'OggText',Georgia,serif; font-style: italic; font-size: 24px">países de origen</p></div>
+<div><p style="margin: 0; font-family: 'SFUIDisplay','Arial Black',sans-serif; font-weight: 900; font-size: 96px; line-height: 1; letter-spacing: -0.04em">+200</p><p style="margin: 12px 0 0; font-family: 'OggText',Georgia,serif; font-style: italic; font-size: 24px">empresas socias</p></div>
+</div>
+</section></div>
+<!-- 6 · Por qué ENAE -->
+<section style="padding: 72px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px">
+<h2 style="grid-column: span 5; margin: 0; font-family: 'SFUIDisplay','Arial Black',sans-serif; font-weight: 900; font-size: 72px; line-height: .95; letter-spacing: -0.04em">Por qué <span style="font-family: 'OggText',Georgia,serif; font-style: italic; font-weight: 400; letter-spacing: 0; color: #a91831">ENAE</span></h2>
+<div style="grid-column: span 7; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 40px">
+<div style="border-top: 1.5px solid #202221; padding-top: 20px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #a91831">01</p><h3 style="margin: 10px 0 8px; font-size: 24px; font-weight: 700">Red de +200 empresas socias</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #404040">El Corte Inglés, ElPozo, Hero, Estrella de Levante o Vidal Golosinas ya confían en ENAE.</p></div>
+<div style="border-top: 1.5px solid #202221; padding-top: 20px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #a91831">02</p><h3 style="margin: 10px 0 8px; font-size: 24px; font-weight: 700">IA en el plan de estudios</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #404040">Marketing, personas, finanzas o negocio internacional, con IA aplicada.</p></div>
+<div style="border-top: 1.5px solid #202221; padding-top: 20px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #a91831">03</p><h3 style="margin: 10px 0 8px; font-size: 24px; font-weight: 700">Empleo y prácticas</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #404040">Portal de empleo, foros de empleo y prácticas en empresas. Agencia de colocación autorizada. Tasa de empleabilidad: [pendiente].</p></div>
+<div style="border-top: 1.5px solid #202221; padding-top: 20px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #a91831">04</p><h3 style="margin: 10px 0 8px; font-size: 24px; font-weight: 700">Doble título MBA</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #404040">Tu especialidad y una visión global de dirección en un solo itinerario.</p></div>
+</div>
+</section>
+</div>
+</div>
+<div style="height: {{ph}}; flex-shrink: 0; display: flex; flex-direction: column; justify-content: center; background: #f4f2ef; overflow: hidden">
+<div style="width: 1440px; margin: 0 auto">
+<!-- 7 · Testimonios -->
+<section style="padding: 40px 72px">
+<h2 style="margin: 0 0 40px; font-family: 'SFUIDisplay','Arial Black',sans-serif; font-weight: 900; font-size: 72px; line-height: .95; letter-spacing: -0.04em">Lo cuentan <span style="font-family: 'OggText',Georgia,serif; font-style: italic; font-weight: 400; letter-spacing: 0; color: #a91831">ellos</span></h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<figure style="margin: 0"><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; background: #e4e0da; display: flex; align-items: center; justify-content: center; color: #404040; font-size: 14px">Retrato alumni</div><blockquote style="margin: 20px 0 0; font-family: 'OggText',Georgia,serif; font-style: italic; font-size: 22px; line-height: 1.4">«Este máster ha sido muy práctico y los profesores nos cuentan sus vivencias.»</blockquote><figcaption style="margin-top: 12px; font-size: 14px; line-height: 1.5"><strong style="font-weight: 700">Pedro Carrillo</strong> · Director financiero, Muebles Montiel · Máster en Finanzas y Fintech</figcaption></figure>
+<figure style="margin: 0"><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; background: #e4e0da; display: flex; align-items: center; justify-content: center; color: #404040; font-size: 14px">Retrato alumni</div><blockquote style="margin: 20px 0 0; font-family: 'OggText',Georgia,serif; font-style: italic; font-size: 22px; line-height: 1.4">«He pasado de estar al frente de Prevención de Riesgos Laborales a la Dirección de Recursos Humanos de Vidal Golosinas.»</blockquote><figcaption style="margin-top: 12px; font-size: 14px; line-height: 1.5"><strong style="font-weight: 700">M.ª Consuelo González</strong> · Directora de RR. HH., Vidal Golosinas · Máster en RR. HH.</figcaption></figure>
+<figure style="margin: 0"><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; background: #e4e0da; display: flex; align-items: center; justify-content: center; color: #404040; font-size: 14px">Retrato alumni</div><blockquote style="margin: 20px 0 0; font-family: 'OggText',Georgia,serif; font-style: italic; font-size: 22px; line-height: 1.4">«Comencé siendo área manager de mi empresa y ahora soy coordinador de ventas de España y Portugal.»</blockquote><figcaption style="margin-top: 12px; font-size: 14px; line-height: 1.5"><strong style="font-weight: 700">Vicente Serrano Cerdá</strong> · Máster en Dirección Comercial y Marketing</figcaption></figure>
+</div>
+</section>
+</div>
+</div>
+<div style="height: {{ph}}; flex-shrink: 0; display: flex; flex-direction: column; justify-content: center; background: #f4f2ef; overflow: hidden">
+<div style="width: 1440px; margin: 0 auto">
+<h2 style="margin: 0 0 40px; padding: 0 72px; font-family: 'SFUIDisplay','Arial Black',sans-serif; font-weight: 900; font-size: 72px; line-height: .95; letter-spacing: -0.04em">Más <span style="font-family: 'OggText',Georgia,serif; font-style: italic; font-weight: 400; letter-spacing: 0; color: #a91831">ENAE</span></h2>
+<!-- 8 · Becas + Agenda + Empresas -->
+<section style="padding: 0 72px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<div style="background: #202221; color: #fff; border-radius: 22px; padding: 40px; display: flex; flex-direction: column; gap: 14px; min-height: 340px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .14em">BECAS Y FINANCIACIÓN</p><h3 style="margin: 0; font-family: 'OggText',Georgia,serif; font-style: italic; font-weight: 700; font-size: 34px; line-height: 1.15">Proyecto Columbus</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #dee5ec">Estancias de 1 a 6 meses en el extranjero para residentes en la UE. Además: becas, financiación con Imagin y Caja Rural, y descuentos para empresas socias.</p><a href="#" style="margin-top: auto; color: #fff; font-weight: 700">Ver becas →</a></div>
+<div style="background: #fff; border-radius: 22px; padding: 40px; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #a91831">AGENDA</p><p style="margin: 0; font-family: 'SFUIDisplay','Arial Black',sans-serif; font-weight: 900; font-size: 72px; line-height: 1; letter-spacing: -0.04em">14.01</p><h3 style="margin: 0; font-size: 20px; font-weight: 700; line-height: 1.35">Sesión informativa: becas PRONABEC para maestrías</h3><a href="#" style="margin-top: auto; font-weight: 700">Inscribirme →</a></div>
+<div style="background: #dee5ec; border-radius: 22px; padding: 40px; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #a91831">PARA EMPRESAS</p><h3 style="margin: 0; font-size: 28px; font-weight: 700; line-height: 1.2">Formación in company y selección de talento</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">Programas a medida, formación bonificada con FUNDAE y servicio de empleo para cubrir tus vacantes.</p><a href="#" style="margin-top: auto; font-weight: 700">Hablemos →</a></div>
+</section>
+</div>
+</div>
+<div style="height: {{ph}}; flex-shrink: 0; display: flex; flex-direction: column; justify-content: center; background: #a91831; overflow: hidden">
+<div style="width: 1440px; margin: 0 auto">
+<!-- 9 · Formulario -->
+<section style="background: #a91831; color: #fff; padding: 110px 72px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start">
+<div style="grid-column: span 6"><h2 style="margin: 0; line-height: .9"><span style="display: block; font-family: 'SFUIDisplay','Arial Black',sans-serif; font-weight: 900; font-size: 120px; letter-spacing: -0.045em">DA EL</span><span style="display: block; font-family: 'OggText',Georgia,serif; font-style: italic; font-size: 84px; white-space: nowrap">siguiente paso</span></h2><p style="margin: 28px 0 0; font-size: 18px; line-height: 1.6; max-width: 480px">Un asesor te envía el folleto y resuelve tus dudas sobre admisión, becas y financiación. ¿Prefieres llamar? <a href="tel:+34968899899" style="color: #fff; font-weight: 700; white-space: nowrap">968 899 899</a></p></div>
+<form onSubmit="{{submit}}" style="grid-column: 8 / span 5; background: #f4f2ef; color: #202221; border-radius: 22px; padding: 36px; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; padding: 40px 0; font-family: 'OggText',Georgia,serif; font-style: italic; font-size: 30px; color: #a91831">¡Gracias! Te escribimos en breve.</p></sc-if>
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="a-n" style="font-weight: 700; font-size: 14px">Nombre y apellidos</label><input id="a-n" type="text" autocomplete="name" required="required" style="min-height: 48px; padding: 0 14px; font-size: 16px; border: 1.5px solid #202221; border-radius: 10px; background: #fff"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="a-e" style="font-weight: 700; font-size: 14px">Correo electrónico</label><input id="a-e" type="email" autocomplete="email" required="required" style="min-height: 48px; padding: 0 14px; font-size: 16px; border: 1.5px solid #202221; border-radius: 10px; background: #fff"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="a-t" style="font-weight: 700; font-size: 14px">Teléfono</label><input id="a-t" type="tel" autocomplete="tel" required="required" style="min-height: 48px; padding: 0 14px; font-size: 16px; border: 1.5px solid #202221; border-radius: 10px; background: #fff"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="a-p" style="font-weight: 700; font-size: 14px">Programa de interés</label><select id="a-p" style="min-height: 48px; padding: 0 12px; font-size: 16px; border: 1.5px solid #202221; border-radius: 10px; background: #fff"><option>Selecciona un programa</option><option>Máster en Finanzas, Fintech y Control Estratégico</option><option>Máster Internacional en Marketing Digital</option><option>Máster en IA Agéntica aplicada al Marketing</option><option>Máster en Inteligencia Artificial y Data Science</option><option>Máster en Recursos Humanos, IA y Talento Digital</option><option>Máster en Dirección de Negocios Internacionales con IA</option><option>Máster Universitario en Logística y Dirección de Operaciones</option><option>Máster Universitario en Dirección de Agronegocios</option><option>Máster Universitario en Gestión de Riesgos en las Organizaciones</option><option>Global Executive MBA</option><option>Programas ejecutivos</option><option>Aún no lo sé, quiero orientación</option></select></div>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45"><input type="checkbox" required="required" style="width: 20px; height: 20px; margin: 0; flex-shrink: 0"><span>Acepto la <a href="#">política de privacidad</a>.</span></label>
+<button type="submit" style="min-height: 54px; background: #202221; color: #fff; border: 0; border-radius: 999px; font-size: 16px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; cursor: pointer">Quiero información</button>
+</sc-if>
+</form>
+</section>
+</div>
+</div>
+<div style="height: {{ph}}; flex-shrink: 0; display: flex; flex-direction: column; justify-content: flex-end; background: #202221; overflow: hidden">
+<div style="width: 1440px; margin: 0 auto">
+<!-- 10 · Pie -->
+<footer style="background: #202221; color: #dee5ec; padding: 72px 72px 40px">
+<p aria-hidden="true" style="margin: 0; font-family: 'SFUIDisplay','Arial Black',sans-serif; font-weight: 900; font-size: 520px; line-height: .8; letter-spacing: -0.05em; color: #a91831">ENAE</p>
+<div style="display: flex; justify-content: space-between; gap: 40px; margin-top: 48px; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 8px"><img src="ASSET:logo-white.svg" alt="ENAE Business School" style="height: 48px; width: auto; align-self: flex-start"><span>Edificio ENAE n.º 13, Campus Universitario de Espinardo, 30100 Murcia</span><span>968 899 899 · info@enae.es</span><span>Centro adscrito a la Universidad de Murcia y a la Universidad Politécnica de Cartagena</span><span style="font-family: 'OggText',Georgia,serif; font-style: italic; font-size: 20px; color: #fff">Lead your future</span></div>
+<nav aria-label="Pie" style="display: flex; gap: 32px; align-items: flex-start"><a href="#" style="color: #dee5ec">Másteres</a><a href="#" style="color: #dee5ec">Executive</a><a href="#" style="color: #dee5ec">Cursos</a><a href="#" style="color: #dee5ec">Empresas</a><a href="#" style="color: #dee5ec">Campus virtual</a><a href="#" style="color: #dee5ec">Portal de empleo</a><a href="#" style="color: #dee5ec">Alumni</a><a href="#" style="color: #dee5ec">Aviso legal</a><a href="#" style="color: #dee5ec">Privacidad</a><a href="#" style="color: #dee5ec">Cookies</a></nav>
+</div>
+<p style="margin: 40px 0 0; font-size: 12px; color: #b9c0c7">*Fechas, modalidades y testimonios tomados de enae.es (diciembre 2026), pendientes de validar. Estado AACSB por confirmar. Prototipo de diseño, no publicado.</p>
+</footer>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cur: 0, prev: 8, t: 0, tab: 'm', sent: false, page: 0, zoom: 1, W: 1440, H: 900 }; this.lock = 0; }
+  componentDidMount() {
+    this.fit = () => {
+      const w = window.innerWidth, h = window.innerHeight;
+      const z = Math.min(w / 1440, h / 900);
+      this.setState({ zoom: Math.round(z * 1000) / 1000, W: w / z, H: h / z });
+    };
+    this.fit();
+    window.addEventListener('resize', this.fit);
+    const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.intro = setTimeout(() => this.setState({ introDone: true }), rm ? 0 : 0);
+    this.mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    this.timer = setInterval(() => {
+      if ((this.mq && this.mq.matches) || this.state.page !== 1) return;
+      const t = this.state.t + 0.1;
+      if (t >= 6) this.go(this.state.cur + 1); else this.setState({ t });
+    }, 100);
+  }
+  componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.intro); window.removeEventListener('resize', this.fit); }
+  toPage(i) {
+    const n = 8, next = Math.max(0, Math.min(n - 1, i));
+    const el = this.stage; if (!el) return;
+    el.scrollTo({ top: next * this.state.H * this.state.zoom, behavior: 'smooth' });
+  }
+  step(d) { if (Date.now() < this.lock) return; this.toPage(this.state.page + d); }
+  go(to) {
+    const n = 9, next = ((to % n) + n) % n;
+    if (next === this.state.cur) return;
+    let d = next - this.state.cur; if (d > 4) d -= n; if (d < -4) d += n;
+    this.turn = (this.turn || 0) + d;
+    this.setState({ prev: this.state.cur, cur: next, t: 0, dir: d > 0 ? 1 : -1 });
+  }
+  renderVals() {
+    const S = [
+      { title: 'Agronegocios', short: 'Agronegocios', caption: 'Máster Universitario en Dirección de Agronegocios · también con doble título MBA y mención Agritech AI', tags: ['Agroindustria', 'Exportación', 'Agritech'], color: '#202221' },
+      { title: 'Marketing y ventas', short: 'Marketing y ventas', caption: 'Máster Internacional en Marketing Digital · Máster en IA Agéntica aplicada al Marketing', tags: ['IA agéntica', 'Digital', 'Ventas'], color: '#202221' },
+      { title: 'Dirección de empresas', short: 'Dirección', caption: 'Global Executive MBA · Executive MBA · Máster en Dirección de Empresas Sostenibles', tags: ['MBA', 'Liderazgo', 'Estrategia'], color: '#202221' },
+      { title: 'Finanzas', short: 'Finanzas', caption: 'Máster en Finanzas, Fintech y Control Estratégico · también con doble título MBA', tags: ['Fintech', 'Control', 'Valoración'], color: '#202221' },
+      { title: 'Legal y fiscal', short: 'Legal y fiscal', caption: 'Máster en Asesoría Fiscal · cursos de tributación, fiscalidad internacional e IA aplicada', tags: ['Fiscalidad', 'Tributación', 'IA'], color: '#202221' },
+      { title: 'Operaciones', short: 'Operaciones', caption: 'Máster Universitario en Logística y Dirección de Operaciones · mención Smart Supply e IoT', tags: ['Logística', 'Supply chain', 'Lean'], color: '#202221' },
+      { title: 'Riesgos', short: 'Riesgos', caption: 'Máster Universitario en Gestión de Riesgos en las Organizaciones · mención Cyber Risk y Fintech Security', tags: ['Ciberriesgo', 'Cumplimiento', 'ESG'], color: '#202221' },
+      { title: 'Personas y RR. HH.', short: 'Personas', caption: 'Máster en Recursos Humanos, IA y Talento Digital · Máster en People Analytics', tags: ['Talento', 'People Analytics', 'IA'], color: '#202221' },
+      { title: 'Tecnología y datos', short: 'Tecnología', caption: 'Máster en Inteligencia Artificial y Data Science · también con doble título MBA y mención IA y NLP', tags: ['IA', 'Data Science', 'NLP'], color: '#202221' }
+    ];
+    const s = this.state, DOT = -32, STEP = 17, R = 310;
+    const wcy = Math.round((s.H - 66) / 2), wx = Math.round(s.W - 360);
+    const full = 'circle(2000px at ' + wx + 'px ' + wcy + 'px)', zero = 'circle(0px at ' + wx + 'px ' + wcy + 'px)';
+    const slide = (i) => i === s.cur ? { clip: full, z: 3, tf: 'scale(1)' } : i === s.prev ? { clip: full, z: 2, tf: 'scale(1.06)' } : { clip: zero, z: 1, tf: 'scale(1.18)' };
+    const dir = s.dir || 1;
+    const tags = [];
+    S.forEach((sl, i) => sl.tags.forEach((label, k) => {
+      const base = DOT + k * STEP;
+      const a = i === s.cur ? base : i === s.prev ? base + dir * 70 : base - dir * 70;
+      tags.push({ label, op: i === s.cur ? 1 : 0, tf: 'rotate(' + a + 'deg) translateX(' + R + 'px) rotate(' + (-a) + 'deg)' });
+    }));
+    const P = {
+      m: [['Finanzas', 'Máster en Finanzas, Fintech y Control Estratégico', '15.10.2027', 'Presencial · Virtual Live'], ['Marketing', 'Máster Internacional en Marketing Digital, mención IA aplicada', '14.10.2027', 'Presencial · Semipresencial'], ['Tecnología y datos', 'Máster en Inteligencia Artificial y Data Science', '14.10.2027', 'Presencial · Semipresencial'], ['Personas', 'Máster en Recursos Humanos, IA y Talento Digital', '15.10.2027', 'Presencial · Virtual Live'], ['Internacional', 'Máster en Dirección de Negocios Internacionales con IA', '29.01.2027', 'Presencial · Virtual Live']],
+      mba: [['Finanzas', 'Finanzas, Fintech y Control Estratégico + MBA', '20.09.2027', 'Presencial · Virtual Live'], ['Tecnología y datos', 'IA y Data Science + MBA', '14.10.2027', 'Presencial · Semi · Virtual Live'], ['Personas', 'RR. HH., IA y Talento Digital + MBA', '15.10.2027', 'Presencial · Virtual Live'], ['Operaciones', 'Logística y Dirección de Operaciones + MBA', '16.09.2027', 'Presencial · Virtual Live'], ['Agronegocios', 'Dirección de Agronegocios + MBA', '16.09.2027', 'Presencial · Semi · Virtual Live']],
+      ex: [['Dirección', 'Global Executive MBA · doble titulación con Panamerican University (Miami)', '20.09.2027', 'Virtual Live'], ['Liderazgo', 'Programa Superior Liderazgo para Directivas', '25.02.2027', 'Presencial'], ['Marketing', 'Máster en IA Agéntica aplicada al Marketing', '26.01.2027', 'Presencial · Virtual Live']]
+    };
+    const r2 = (i) => String(i + 1).padStart(2, '0');
+    const names = ['Inicio', 'Áreas de formación', 'Programas', 'Por qué ENAE', 'Testimonios', 'Más ENAE', 'Solicita información', 'Contacto'];
+    const typing = (e) => { const t = e.target && e.target.tagName; return t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA'; };
+    return {
+      zoom: String(s.zoom),
+      heroBg: s.introDone ? '#f4f2ef' : '#202221',
+      sw: s.W + 'px', ph: s.H + 'px',
+      stageRef: (el) => { this.stage = el; },
+      onScroll: (e) => { const el = e.currentTarget, ph = this.state.H * this.state.zoom; const pg = Math.max(0, Math.min(7, Math.round(el.scrollTop / ph))); if (pg !== this.state.page) this.setState({ page: pg }); },
+      trk: 'translateY(' + (-s.page * s.H) + 'px)',
+      pageLabel: String(s.page + 1).padStart(2, '0') + ' / 08 · ' + names[s.page].toUpperCase(),
+      dots: names.map((label, i) => ({ label, cur: i === s.page ? 'true' : 'false', size: i === s.page ? '12px' : '8px', fill: i === s.page ? '#a91831' : 'rgba(255,255,255,.6)', go: () => this.toPage(i) })),
+      s0: slide(0), s1: slide(1), s2: slide(2), s3: slide(3), s4: slide(4), s5: slide(5), s6: slide(6), s7: slide(7), s8: slide(8),
+      tags,
+      ringOffset: String(106.8 * (1 - s.t / 6)),
+      wcy: wcy + 'px', wrot: (-(this.turn || 0) * 21) + 'deg',
+      chips: S[s.cur].tags,
+      wheel: S.map((x, i) => { let d = ((i - s.cur) % 9 + 9) % 9; if (d > 4) d -= 9; const ad = Math.abs(d); const ang = d * 21; return { label: x.short || x.title, cur: d === 0 ? 'true' : 'false', tab: ad <= 2 ? '0' : '-1', op: d === 0 ? '1' : ad === 1 ? '.55' : ad === 2 ? '.32' : '0', fs: d === 0 ? '28px' : ad === 1 ? '19px' : '16px', tf: 'rotate(' + ang + 'deg) translateX(-436px) rotate(' + (-ang) + 'deg) translateY(-50%)', go: () => this.go(s.cur + d) }; }),
+      cur: { ...S[s.cur], n: s.cur + 1 },
+      count: r2(s.cur) + ' / 09',
+      thumbs: [1, 2, 3].map((k) => { const i = (s.cur + k) % 9; return { title: S[i].title, color: S[i].color, num: r2(i), go: () => this.go(s.cur + k) }; }),
+      prev: () => this.go(s.cur - 1),
+      next: () => this.go(s.cur + 1),
+      tabs: [['m', 'Másteres'], ['mba', 'Doble título MBA'], ['ex', 'Executive']].map(([id, label]) => ({ label, pressed: s.tab === id ? 'true' : 'false', bg: s.tab === id ? '#202221' : 'transparent', fg: s.tab === id ? '#fff' : '#202221', pick: () => this.setState({ tab: id }) })),
+      programs: P[s.tab].map(([area, name, start, mod], i) => ({ num: r2(i), area, name, start, mod })),
+      sent: s.sent, notSent: !s.sent,
+      submit: (e) => { e.preventDefault(); this.setState({ sent: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
