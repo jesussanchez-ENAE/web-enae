@@ -1,0 +1,217 @@
+/* Ficha de programa · ENAE Business School */
+
+html:has(.subnav) { scroll-padding-top: 144px; }
+
+.ficha-cabeza {
+  padding: calc(var(--nav-alto) + 64px) var(--margen) 64px;
+  position: relative; overflow: hidden;
+  background: var(--blanco);
+  border-bottom: 1px solid var(--linea);
+}
+.ficha-cabeza__marca {
+  position: absolute; right: -48px; top: 32px; width: 380px; height: auto;
+  opacity: .06; pointer-events: none;
+}
+.miga { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 32px; padding: 0; font: 700 12px/1.6 var(--f-texto); position: relative; z-index: 1; }
+.miga li + li::before { content: '/'; margin-right: 8px; color: var(--tinta-suave); }
+.miga a { text-decoration: none; color: var(--tinta-suave); }
+.miga a:hover { color: var(--granate); }
+.ficha-cabeza__rejilla { align-items: start; position: relative; z-index: 1; }
+.ficha-cabeza__texto { grid-column: 1 / span 7; }
+.ficha-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 16px; }
+.badge-mod {
+  display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 4px;
+  font: 700 12px/1.4 var(--f-texto); letter-spacing: 0.01em;
+  color: var(--blanco);
+}
+.badge-mod--presencial { background: var(--granate); }
+.badge-mod--online { background: var(--tinta); }
+.ficha-titulo { margin: 0 0 24px; }
+.ficha-titulo span { display: block; }
+.ficha-titulo .ligera { font-weight: 300; font-size: 32px; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 8px; color: var(--tinta-75); }
+.ficha-titulo .acento { color: var(--granate); }
+.ficha-cabeza .entradilla { margin-bottom: 32px; color: var(--tinta-75); }
+.ficha-acciones { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; margin-bottom: 32px; }
+.sello-linea { display: flex; gap: 16px; align-items: center; padding: 16px 24px; background: var(--vegetal); border-radius: var(--radio-m); max-width: 560px; }
+.sello-linea p { margin: 0; }
+
+.datos-clave { grid-column: 9 / span 4; background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio-m); overflow: hidden; box-shadow: 0 8px 24px rgba(32,34,33,.06); }
+.datos-clave > div { display: grid; grid-template-columns: 112px 1fr; gap: 16px; border-top: 1px solid var(--linea); }
+.datos-clave > div:first-child { border-top: 0; }
+.datos-clave .titulo-cajetin { display: block; background: var(--tinta); color: var(--blanco); border-radius: 0; }
+.datos-clave .titulo-cajetin p { margin: 0; font: 700 12px/1.6 var(--f-texto); opacity: .78; letter-spacing: 0.01em; }
+.datos-clave .titulo-cajetin strong { font: 900 20px/1.3 var(--f-display); }
+.datos-clave .estado { margin-top: 4px; }
+
+/* Subnavegación fija */
+.subnav { position: sticky; top: var(--nav-alto); z-index: 30; background: rgba(255,255,255,.96); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--linea); padding: 0 var(--margen); }
+.subnav__marco { max-width: var(--ancho); margin: 0 auto; display: flex; align-items: center; gap: 32px; }
+.subnav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; flex: 1; }
+.subnav li a { display: block; padding: 16px 0; font-weight: 700; text-decoration: none; white-space: nowrap; color: var(--tinta-suave); box-shadow: inset 0 -2px 0 transparent; transition: color .3s var(--sale), box-shadow .3s var(--sale); }
+.subnav li a:hover { color: var(--tinta); }
+.subnav li a[aria-current="true"] { color: var(--granate); box-shadow: inset 0 -2px 0 var(--granate); }
+.subnav .boton { min-height: 40px; padding: 0 16px; flex: none; }
+
+.bloque { padding: 96px var(--margen); }
+.bloque:not(.lamina--vegetal):not(.lamina--granate):not(.lamina--editorial):not(.lamina--tinta) + .bloque:not(.lamina--vegetal):not(.lamina--granate):not(.lamina--editorial):not(.lamina--tinta) { padding-top: 0; }
+.bloque__cab { grid-column: 1 / span 4; }
+.bloque__cab h2 { margin-bottom: 16px; }
+.bloque__cuerpo { grid-column: 6 / span 7; }
+
+/* Resultados con numeración monumental granate */
+.resultados { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--tinta); counter-reset: res-num; }
+.resultados li {
+  counter-increment: res-num;
+  display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: baseline;
+  padding: 24px 0; border-bottom: 1px solid var(--linea); font-size: 20px; line-height: 1.35;
+}
+.resultados li::before {
+  content: counter(res-num, decimal-leading-zero);
+  font: 900 28px/1 var(--f-display);
+  letter-spacing: -0.03em;
+  color: var(--granate);
+}
+.resultados svg { display: none; }
+
+/* ¿Es para ti? */
+.para-ti__perfil { margin-bottom: 32px; }
+.test { background: var(--blanco); border: 1px solid var(--linea-fuerte); border-radius: var(--radio-m); padding: 32px; }
+.test h3 { font-size: 28px; line-height: 1.12; margin: 0 0 24px; }
+.test fieldset { border: 0; margin: 0; padding: 16px 0; border-top: 1px solid var(--linea); display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
+.test legend { float: left; font-size: 16px; line-height: 1.5; padding: 0; max-width: 46ch; }
+.test .opciones { display: flex; gap: 8px; }
+.test .chip span { min-height: 40px; border-color: var(--linea-fuerte); color: var(--tinta); background: var(--blanco); }
+.test .chip input:hover + span { background: var(--vegetal); border-color: var(--tinta); }
+.test .chip input:checked + span { background: var(--granate); color: var(--blanco); border-color: var(--granate); }
+.test .chip input:focus-visible + span { outline-color: var(--granate); }
+.test__resultado { margin-top: 24px; padding: 24px; background: var(--vegetal); border-radius: var(--radio); }
+.test__resultado h3 { font-size: 24px; line-height: 1.15; margin: 0 0 8px; }
+.test__resultado p { margin: 0 0 16px; }
+
+/* Plan de estudios */
+.plan { counter-reset: bloque-num; }
+.plan details { border-top: 1px solid var(--linea); counter-increment: bloque-num; }
+.plan details:last-of-type { border-bottom: 1px solid var(--linea); }
+.plan summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 56px 1fr auto; gap: 4px 16px; align-items: center; padding: 24px 0; }
+.plan summary::before {
+  content: counter(bloque-num, decimal-leading-zero);
+  grid-row: 1 / span 2;
+  font: 900 28px/1 var(--f-display);
+  color: var(--granate);
+}
+.plan summary::-webkit-details-marker { display: none; }
+.plan summary h3 { font-size: 24px; line-height: 1.15; grid-column: 2; }
+.plan summary span { font: 700 12px/1.6 var(--f-texto); color: var(--tinta-suave); letter-spacing: 0.01em; grid-column: 2; }
+.plan summary::after { content: ''; width: 16px; height: 16px; grid-column: 3; grid-row: 1 / span 2;
+  background: linear-gradient(var(--granate), var(--granate)) center / 16px 2px no-repeat, linear-gradient(var(--granate), var(--granate)) center / 2px 16px no-repeat;
+  transition: transform .35s var(--sale); }
+.plan details[open] summary::after { transform: rotate(45deg); }
+.plan summary:hover h3 { color: var(--granate); }
+.plan ul { margin: 0 0 24px; padding-left: 24px; columns: 2; column-gap: 32px; }
+.plan li { margin-bottom: 8px; break-inside: avoid; }
+.plan__acciones { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; margin-top: 32px; }
+
+/* Profesorado */
+.claustro { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 2px solid var(--tinta); }
+.docente { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 24px 24px 24px 0; border-bottom: 1px solid var(--linea); }
+.docente:nth-child(even) { padding-left: 24px; border-left: 1px solid var(--linea); }
+.docente__foto { width: 96px; height: 120px; background: var(--vegetal); display: grid; place-items: center; overflow: hidden; border-radius: var(--radio-m); }
+.docente__foto span { font: 900 28px/1 var(--f-display); color: var(--granate); letter-spacing: -0.02em; }
+.docente__foto img { width: 100%; height: 100%; object-fit: cover; filter: var(--foto-bn); object-position: top center; display: block; }
+.ficha-recurso-foto { margin-top: 24px; max-width: 440px; }
+.docente h3 { font: 700 20px/1.3 var(--f-texto); letter-spacing: 0; margin: 0 0 4px; }
+.docente p { margin: 0; }
+.docente .fuente { margin-top: 8px; }
+
+/* Formato */
+.formato-tira { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--blanco); }
+.formato-tira > div + div { border-left: 1px solid var(--linea-fuerte); }
+.formato-tira .val { font-size: 20px; line-height: 1.3; margin-bottom: 8px; }
+.formato-tira p { margin: 0; }
+
+/* Promoción */
+.promocion { grid-template-columns: repeat(4, 1fr); }
+.promocion > div + div { border-left: 1px solid var(--linea-fuerte); }
+.promocion .cifra { font: 900 48px/1.04 var(--f-display); letter-spacing: -0.03em; margin: 8px 0; display: block; color: var(--granate); }
+.promocion .cifra.por { font: 700 20px/1.3 var(--f-texto); letter-spacing: 0; color: var(--tinta-suave); padding: 16px 0 12px; }
+
+/* Precio */
+.precio-tabla { width: 100%; border-collapse: collapse; }
+.precio-tabla th, .precio-tabla td { text-align: left; padding: 24px 24px 24px 0; border-top: 1px solid var(--linea); vertical-align: baseline; }
+.precio-tabla tr:first-child th, .precio-tabla tr:first-child td { border-top: 2px solid var(--tinta); }
+.precio-tabla th { font: 700 20px/1.3 var(--f-texto); width: 40%; }
+.precio-grande { font: 900 64px/1 var(--f-display); letter-spacing: -0.03em; margin: 0 0 8px; color: var(--granate); }
+
+/* Admisión */
+.pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
+.pasos::before { content: ''; position: absolute; left: 0; right: 0; top: 23px; height: 2px; background: var(--granate); }
+.pasos li { position: relative; padding-right: 24px; }
+.pasos .nodo { position: relative; width: 48px; height: 48px; border: 2px solid var(--granate); background: var(--blanco); color: var(--granate); display: grid; place-items: center; font: 900 20px/1 var(--f-display); border-radius: var(--radio); margin-bottom: 24px; }
+.pasos li:first-child .nodo { background: var(--granate); color: var(--blanco); }
+.pasos h3 { font: 700 20px/1.3 var(--f-texto); letter-spacing: 0; margin: 0 0 8px; }
+.pasos p { margin: 0; max-width: 28ch; }
+.admision__nota { margin-top: 48px; padding: 24px 32px; background: var(--vegetal); border-radius: var(--radio-m); display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
+.admision__nota p { margin: 0; font-size: 20px; line-height: 1.3; max-width: 46ch; }
+
+/* FAQ */
+.faq details { border-top: 1px solid var(--linea); }
+.faq details:last-child { border-bottom: 1px solid var(--linea); }
+.faq summary { list-style: none; cursor: pointer; padding: 24px 32px 24px 0; font: 700 20px/1.3 var(--f-texto); position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ''; position: absolute; right: 0; top: 30px; width: 16px; height: 16px;
+  background: linear-gradient(var(--granate), var(--granate)) center / 16px 2px no-repeat, linear-gradient(var(--granate), var(--granate)) center / 2px 16px no-repeat; transition: transform .35s var(--sale); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq summary:hover { color: var(--granate); }
+.faq details p { margin: 0 0 24px; max-width: var(--medida); }
+
+/* Cierre con asesora */
+.ficha-cierre-titular { margin: 0 0 24px; line-height: 0.92; }
+.ficha-cierre-titular span:first-child { display: block; font: 900 clamp(44px, 5.5vw, 72px)/0.92 var(--f-display); letter-spacing: -0.04em; }
+.ficha-cierre-titular .acento { display: block; font-size: clamp(32px, 4.2vw, 56px); line-height: 1; }
+.asesora { display: grid; grid-template-columns: 80px 1fr; gap: 24px; align-items: center; padding: 24px 0; border-top: 1px solid rgba(255,255,255,.32); border-bottom: 1px solid rgba(255,255,255,.32); margin-bottom: 24px; }
+.asesora__inicial { width: 80px; height: 80px; display: grid; place-items: center; background: var(--blanco); color: var(--granate); font: 900 32px/1 var(--f-display); border-radius: var(--radio); }
+.asesora h3 { font: 700 20px/1.3 var(--f-texto); letter-spacing: 0; margin: 0 0 4px; }
+.asesora p { margin: 0; }
+
+@media (max-width: 1180px) {
+  .ficha-cabeza__texto { grid-column: 1 / span 7; }
+  .datos-clave { grid-column: 8 / span 5; }
+}
+@media (max-width: 1024px) {
+  .ficha-cabeza__texto, .datos-clave { grid-column: 1 / -1; }
+  .datos-clave { margin-top: 32px; }
+  .bloque__cab, .bloque__cuerpo { grid-column: 1 / -1; }
+  .bloque__cab { margin-bottom: 32px; }
+  .subnav .boton { display: none; }
+  .promocion { grid-template-columns: repeat(2, 1fr); }
+  .promocion > div:nth-child(3) { border-left: 0; }
+  .promocion > div:nth-child(n+3) { border-top: 1px solid var(--linea-fuerte); }
+}
+@media (max-width: 720px) {
+  .ficha-cabeza { padding: calc(var(--nav-alto) + 32px) var(--margen) 48px; }
+  .ficha-titulo .ligera { font-size: 24px; line-height: 1.15; }
+  .ficha-acciones .boton { width: 100%; }
+  .datos-clave > div { grid-template-columns: 96px 1fr; }
+  .resultados li { grid-template-columns: 40px 1fr; font-size: 16px; }
+  .resultados li::before { font-size: 24px; }
+  .plan summary { grid-template-columns: 40px 1fr auto; gap: 4px 12px; }
+  .plan summary::before { font-size: 24px; }
+  .bloque { padding: 64px var(--margen); }
+  .test { padding: 24px; }
+  .test fieldset { grid-template-columns: 1fr; }
+  .plan ul { columns: 1; }
+  .claustro { grid-template-columns: 1fr; }
+  .docente:nth-child(even) { padding-left: 0; border-left: 0; }
+  .docente { grid-template-columns: 72px 1fr; padding-right: 0; }
+  .docente__foto { width: 72px; height: 96px; }
+  .formato-tira, .promocion { grid-template-columns: 1fr; }
+  .formato-tira > div + div, .promocion > div + div { border-left: 0 !important; border-top: 1px solid var(--linea-fuerte); }
+  .precio-tabla th, .precio-tabla td { display: block; padding: 0 0 8px; border: 0 !important; width: auto; }
+  .precio-tabla tr { display: block; padding: 24px 0; border-top: 1px solid var(--linea); }
+  .precio-grande { font-size: 48px; }
+  .pasos { grid-template-columns: 1fr; gap: 32px; }
+  .pasos::before { left: 23px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+  .pasos li { display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 0; }
+  .pasos .nodo { margin: 0; }
+  .admision__nota { padding: 24px; }
+}

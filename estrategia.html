@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estrategia y Dirección de Diseño Digital · ENAE Business School</title>
+<meta name="description" content="Auditoría integral, benchmarking competitivo frente a ESADE, EAE, ESIC y UCAM, dirección de arte, arquitectura de información y sistema de diseño para el rediseño de ENAE.es.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Estrategia y Dirección de Diseño Digital · ENAE Business School">
+<meta property="og:description" content="Documento estratégico y guía de diseño del rediseño integral de ENAE.es: auditoría, competencia, registros visuales, arquitectura y QA.">
+<meta name="theme-color" content="#a91831">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="fonts/SFUIDisplay-Black.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="fonts/OpenSans-SemiBoldItalic.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/obra.css">
+<link rel="stylesheet" href="css/menu.css">
+<style>
+  /* Estilos propios del documento estratégico (sobre el sistema obra.css) */
+  .doc-portada {
+    padding: calc(var(--nav-alto) + 64px) var(--margen) 64px;
+    position: relative; overflow: hidden;
+  }
+  .doc-portada__marca {
+    position: absolute; right: -48px; top: -16px; width: 480px; height: auto;
+    opacity: .08; pointer-events: none;
+  }
+  .doc-portada .marco { position: relative; z-index: 1; }
+  .doc-portada h1 { margin: 0 0 24px; }
+  .doc-portada h1 span { display: block; }
+  .doc-portada h1 .acento { padding-left: 64px; }
+  .doc-portada .entradilla { color: rgba(255,255,255,.92); margin-bottom: 16px; }
+
+  .doc-acciones { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+
+  .doc-indice {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 48px; background: rgba(32,34,33,.28); border-color: rgba(255,255,255,.28);
+  }
+  .doc-indice > a {
+    display: block; padding: 16px 24px; text-decoration: none;
+    border-left: 1px solid rgba(255,255,255,.25); border-top: 1px solid rgba(255,255,255,.25);
+    transition: background-color .25s var(--sale);
+  }
+  .doc-indice > a:nth-child(3n+1) { border-left: 0; }
+  .doc-indice > a:nth-child(-n+3) { border-top: 0; }
+  .doc-indice > a:hover { background: rgba(255,255,255,.12); }
+  .doc-indice .eti { display: block; color: rgba(255,255,255,.72); letter-spacing: 0.01em; }
+  .doc-indice .val { display: block; margin-top: 4px; }
+
+  .doc { padding: 96px var(--margen); }
+  .doc h3 { font-size: 24px; line-height: 1.15; margin: 48px 0 16px; }
+  .doc .texto { margin-bottom: 16px; }
+  .doc code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px;
+    padding: 2px 6px; border-radius: 2px; background: rgba(32,34,33,.07);
+  }
+  .lamina--tinta code { background: rgba(255,255,255,.12); }
+
+  /* Rejilla de 4 columnas (diagnóstico y pilares) */
+  .cuatro {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;
+    margin: 32px 0 48px;
+  }
+  .cuatro > div {
+    padding: 24px; border-top: 3px solid var(--granate);
+    background: var(--blanco); border-right: 1px solid var(--linea);
+    border-bottom: 1px solid var(--linea); border-left: 1px solid var(--linea);
+    border-radius: 0 0 var(--radio) var(--radio);
+  }
+  .lamina:not(.lamina--vegetal) .cuatro > div { background: rgba(222,229,236,.35); }
+  .cuatro h3 { margin: 0 0 16px; font: 700 20px/1.3 var(--f-texto); letter-spacing: 0; color: var(--tinta); }
+  .cuatro ul { margin: 0; padding-left: 16px; display: grid; gap: 8px; }
+  .cuatro p { margin: 0; }
+
+  /* Competidores (ESADE, EAE, ESIC, UCAM) */
+  .comp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+  .comp-card {
+    background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio);
+    padding: 32px; display: grid; gap: 16px; align-content: start;
+  }
+  .comp-card__cab { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--linea); }
+  .comp-card__cab h3 { margin: 0; font: 900 28px/1.1 var(--f-display); }
+  .comp-card__cab span { font: 700 12px/1.6 var(--f-texto); color: var(--granate); }
+  .comp-card dl { margin: 0; display: grid; gap: 16px; }
+  .comp-card dt { font: 700 12px/1.6 var(--f-texto); letter-spacing: 0.01em; color: var(--tinta-suave); margin-bottom: 4px; }
+  .comp-card dd { margin: 0; }
+
+  /* Los dos registros visuales */
+  .registros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 32px 0 48px; }
+  .registro { border-radius: var(--radio); overflow: hidden; border: 1px solid var(--linea-fuerte); display: flex; flex-direction: column; }
+  .registro__muestra { padding: 32px; min-height: 200px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; }
+  .registro__muestra--editorial { background: linear-gradient(135deg, var(--granate) 0%, var(--granate-hondo) 56%, var(--tinta) 100%); color: var(--blanco); }
+  .registro__muestra--funcional { background: var(--vegetal); color: var(--tinta); border-bottom: 1px solid var(--linea); }
+  .registro__muestra p { margin: 0; font: 900 32px/1.06 var(--f-display); }
+  .registro__muestra p .acento { display: block; font-weight: 400; }
+  .registro__cuerpo { padding: 24px 32px 32px; background: var(--blanco); display: grid; gap: 12px; flex: 1; }
+  .registro__cuerpo h3 { margin: 0; font-size: 24px; }
+  .registro__cuerpo p { margin: 0; color: var(--tinta-75); }
+  .registro__etiquetas { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 8px 0 0; padding: 0; }
+  .registro__etiquetas li { font: 700 12px/1.6 var(--f-texto); padding: 4px 12px; border: 1px solid var(--linea-fuerte); border-radius: var(--radio); }
+
+  /* Tablas */
+  .tabla-desliza { overflow-x: auto; margin: 16px 0 32px; background: var(--blanco); border-radius: var(--radio); border: 1px solid var(--linea); }
+  .lamina--tinta .tabla-desliza { background: transparent; border-color: rgba(255,255,255,.22); }
+  .tabla { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+  .tabla caption { text-align: left; font: 700 12px/1.6 var(--f-texto); padding: 16px 16px 8px; color: var(--tinta-suave); }
+  .tabla th, .tabla td { text-align: left; vertical-align: top; padding: 16px; border-top: 1px solid var(--linea); }
+  .tabla thead th { font: 700 12px/1.6 var(--f-texto); letter-spacing: 0.01em; border-top: 0; border-bottom: 2px solid var(--tinta); color: var(--tinta-suave); }
+  .tabla tbody th { font-weight: 700; color: var(--tinta); }
+  .tag { display: inline-block; font: 700 12px/1.4 var(--f-texto); padding: 4px 8px; border-radius: 2px; white-space: nowrap; }
+  .tag--ed { background: var(--granate); color: var(--blanco); }
+  .tag--fn { background: var(--vegetal); color: var(--tinta); }
+  .tag--osc { background: var(--tinta); color: var(--blanco); }
+
+  /* Mapa de navegación (5 puertas) */
+  .mapa-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--blanco); border: 1px solid var(--tinta); border-radius: var(--radio); margin: 24px 0 32px; overflow: hidden; }
+  .mapa-nav > div { padding: 24px 16px; border-left: 1px solid var(--linea); }
+  .mapa-nav > div:first-child { border-left: 0; }
+  .mapa-nav h3 { margin: 0 0 12px; font-size: 20px; line-height: 1.2; color: var(--granate); }
+  .mapa-nav ul { margin: 0; padding: 0; list-style: none; font-size: 12px; line-height: 1.6; display: grid; gap: 4px; }
+
+  /* Paleta, escala y componentes */
+  .paleta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--linea-fuerte); border-radius: var(--radio); overflow: hidden; margin: 24px 0 32px; }
+  .paleta > div { padding: 24px; min-height: 192px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; }
+  .paleta strong { font: 900 24px/1.15 var(--f-display); }
+  .paleta p { margin: 0; font-size: 12px; line-height: 1.6; }
+
+  .escala { border-top: 2px solid var(--tinta); margin: 24px 0 32px; }
+  .escala > div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--linea); }
+  .escala .eti { font: 700 12px/1.6 var(--f-texto); color: var(--tinta-suave); }
+
+  .muestra-comp {
+    display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+    padding: 24px; border: 1px dashed var(--linea-fuerte); border-radius: var(--radio);
+    margin: 24px 0 32px; background: rgba(222,229,236,.3);
+  }
+  .muestra-comp .boton.is-hover { background: var(--granate-hondo); }
+  .muestra-comp .boton.is-foco { outline: 2px solid var(--granate); outline-offset: 4px; }
+
+  /* Listas de verificación */
+  .check-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 32px; }
+  .check-caja { padding: 32px; border: 1px solid rgba(255,255,255,.22); border-radius: var(--radio); }
+  .check-caja h3 { margin: 0 0 24px; font-size: 24px; color: var(--blanco); }
+  .lista-check { list-style: none; padding: 0; margin: 0; border-top: 1px solid rgba(255,255,255,.2); }
+  .lista-check li { padding: 16px 0 16px 28px; border-bottom: 1px solid rgba(255,255,255,.2); position: relative; color: rgba(255,255,255,.88); }
+  .lista-check li::before { content: ''; position: absolute; left: 4px; top: 24px; width: 8px; height: 8px; border: 1px solid var(--granate); transform: rotate(45deg); }
+  .lista-check li.hecho::before { background: var(--granate); border-color: var(--granate); }
+
+  @media (max-width: 1024px) {
+    .doc-portada h1 .acento { padding-left: 32px; }
+    .doc-indice { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .doc-indice > a:nth-child(n) { border-left: 1px solid rgba(255,255,255,.25); border-top: 1px solid rgba(255,255,255,.25); }
+    .doc-indice > a:nth-child(odd) { border-left: 0; }
+    .doc-indice > a:nth-child(-n+2) { border-top: 0; }
+    .cuatro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .comp-grid, .registros, .check-cols { grid-template-columns: 1fr; }
+    .mapa-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mapa-nav > div:nth-child(odd) { border-left: 0; }
+    .mapa-nav > div:nth-child(n+3) { border-top: 1px solid var(--linea); }
+    .paleta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .doc { padding: 64px var(--margen); }
+    .doc-portada { padding: calc(var(--nav-alto) + 32px) var(--margen) 48px; }
+    .doc-portada h1 .acento { padding-left: 0; }
+    .doc-indice { grid-template-columns: 1fr; }
+    .doc-indice > a { border-left: 0 !important; border-top: 1px solid rgba(255,255,255,.25) !important; }
+    .doc-indice > a:first-child { border-top: 0 !important; }
+    .cuatro, .paleta, .mapa-nav { grid-template-columns: 1fr; }
+    .mapa-nav > div { border-left: 0 !important; border-top: 1px solid var(--linea); }
+    .mapa-nav > div:first-child { border-top: 0; }
+    .escala > div { grid-template-columns: 1fr; gap: 8px; }
+    .tabla-desliza .tabla { min-width: 680px; }
+    .check-caja { padding: 24px; }
+  }
+</style>
+</head>
+<body class="has-menu-v4">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- Sprite SVG unificado · ENAE Studio · Recursos & Brand Assets (recursos/iconos/*.svg) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M15 16l4-4M15 8l4 4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-tel" viewBox="0 0 32 32"><path d="m21.383 18.275-3.174 3.968c-3.491-2.051-6.4-4.96-8.452-8.451l3.97-3.176-3.826-8.617-6.462 1.677c-.944.246-1.555 1.16-1.421 2.127 1.763 12.552 11.628 22.417 24.18 24.18.966.133 1.88-.478 2.126-1.422l1.676-6.46-8.617-3.826ZM19 8a5 5 0 0 1 5 5m-5-10a10 10 0 0 1 10 10" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-e-marca" viewBox="0 0 275 481">
+      <rect x="0" y="0" width="72" height="381" rx="12"/>
+      <rect x="76" y="0" width="193" height="60" rx="12"/>
+      <rect x="76" y="157" width="163" height="59" rx="12"/>
+      <rect x="76" y="321" width="199" height="60" rx="12"/>
+      <rect x="0" y="441" width="275" height="40" rx="12"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="hdr" id="hdr" data-cta-href="index.html#contacto">
+  <div class="util"><div>
+    <div class="util-in">
+      <span class="adscrito">Centro adscrito a la Universidad de Murcia y a la Universidad Politécnica de Cartagena</span>
+      <span class="me">Ya soy de ENAE</span>
+      <a href="https://enae.instructure.com/login/canvas" class="ul keep" target="_blank" rel="noopener">Campus Virtual</a>
+      <a href="index.html#red" class="ul">Área Alumni</a>
+      <a href="https://portalempleo.enae.es/" class="ul" target="_blank" rel="noopener">Portal de empleo</a>
+      <span class="langs"><b aria-current="true">ES</b><span aria-hidden="true">|</span><a href="https://www.enae.com/" class="ul" lang="en" target="_blank" rel="noopener">EN</a><span aria-hidden="true">|</span><a href="https://china.enae.es/" class="ul" lang="zh" target="_blank" rel="noopener">中文</a></span>
+    </div>
+  </div></div>
+
+  <div class="bar"><div class="bar-in">
+    <a href="index.html" class="logo" aria-label="ENAE International Business School, inicio">
+      <img src="img/logo-blanco.svg" alt="" width="168" height="34">
+    </a>
+    <nav class="m-nav" aria-label="Principal">
+      <ul id="nav-list"></ul>
+      <span class="ink" id="ink" aria-hidden="true"></span>
+    </nav>
+    <div class="actions">
+      <button type="button" class="icon-btn" id="search-btn" aria-label="Buscar" aria-expanded="false" aria-controls="mega">
+        <svg class="i-open" viewBox="0 0 32 32" aria-hidden="true"><path d="m21.393,18.565l7.021,7.021c.781.781.781,2.047,0,2.828h0c-.781.781-2.047.781-2.828,0l-7.021-7.021" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="13" r="10" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 6l12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <a href="index.html#contacto" class="pill pill-light">Recibe el programa</a>
+      <button type="button" class="icon-btn burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+    </div>
+  </div></div>
+
+  <div class="mega" id="mega" data-theme="master">
+    <div class="wm" id="wm" aria-hidden="true"></div>
+    <div class="mega-body" id="mega-body"></div>
+  </div>
+</header>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menú principal">
+  <div class="d-top">
+    <a href="index.html" class="logo" aria-label="ENAE International Business School, inicio">
+      <img src="img/logo-blanco.svg" alt="" width="152" height="31">
+    </a>
+    <button type="button" class="icon-btn burger" id="drawer-close" aria-label="Cerrar menú" aria-expanded="true" style="display:grid"><span></span><span></span><span></span></button>
+  </div>
+  <div class="d-scroll">
+    <label class="d-search">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m21.393,18.565l7.021,7.021c.781.781.781,2.047,0,2.828h0c-.781.781-2.047.781-2.828,0l-7.021-7.021" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="13" r="10" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <input id="d-q" type="search" placeholder="Busca un máster, curso o página" aria-label="Buscar en ENAE" autocomplete="off">
+    </label>
+    <div class="d-res" id="d-res" aria-live="polite"></div>
+    <div id="d-acc"></div>
+    <div class="d-util">
+      <a href="https://enae.instructure.com/login/canvas" target="_blank" rel="noopener">Campus Virtual</a><a href="index.html#red">Área Alumni</a><a href="https://portalempleo.enae.es/" target="_blank" rel="noopener">Portal de empleo</a>
+      <span class="langs"><b aria-current="true">ES</b><span aria-hidden="true">|</span><a href="https://www.enae.com/" lang="en" target="_blank" rel="noopener">EN</a><span aria-hidden="true">|</span><a href="https://china.enae.es/" lang="zh" target="_blank" rel="noopener">中文</a></span>
+    </div>
+    <p class="d-meta">Centro adscrito a la Universidad de Murcia y a la Universidad Politécnica de Cartagena</p>
+  </div>
+  <div class="d-bottom"><a href="index.html#contacto" class="pill">Recibe el programa</a></div>
+</div>
+
+<main id="contenido">
+
+<!-- PORTADA EDITORIAL -->
+<section class="lamina--editorial doc-portada portada" aria-labelledby="t-doc">
+  <svg class="doc-portada__marca" viewBox="0 0 275 481" aria-hidden="true"><use href="#i-e-marca" fill="#ffffff"/></svg>
+  <div class="marco">
+    <p class="epigrafe">Dirección de Diseño Digital Senior · 17 de diciembre de 2026</p>
+    <h1 class="d-80" id="t-doc">
+      <span>Prestigio editorial</span>
+      <span class="acento">con rigor</span>
+      <span class="ligera">de dirección.</span>
+    </h1>
+    <p class="entradilla">Documento estratégico del rediseño integral de <strong>enae.es</strong>: auditoría técnica y de marca, benchmarking competitivo frente a ESADE, EAE, ESIC y UCAM, dirección creativa en dos registros, arquitectura de información, sistema visual y verificación QA.</p>
+    <p class="fuente">Base normativa: <code>AGENTS.md</code>, skill oficial <code>enae-brand</code> y auditoría digital de ENAE (diciembre de 2026).</p>
+
+    <div class="doc-acciones">
+      <a class="boton boton--claro" href="index.html">Ver home rediseñada <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+      <a class="boton boton--borde" href="programa.html">Ver ficha de programa <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+    </div>
+
+    <nav class="cajetin doc-indice" aria-label="Índice de fases">
+      <a href="#auditoria"><span class="eti t-12">Fase 1 · Diagnóstico</span><span class="val">Auditoría del proyecto actual</span></a>
+      <a href="#competencia"><span class="eti t-12">Fase 1 · Referentes</span><span class="val">Benchmarking ESADE, EAE, ESIC y UCAM</span></a>
+      <a href="#direccion"><span class="eti t-12">Fase 2 · Identidad</span><span class="val">Estrategia y dirección de arte</span></a>
+      <a href="#arquitectura"><span class="eti t-12">Fase 3 · Estructura</span><span class="val">Arquitectura y bloques de la web</span></a>
+      <a href="#sistema"><span class="eti t-12">Fase 4 · Diseño vivo</span><span class="val">Sistema visual y componentes</span></a>
+      <a href="#revision"><span class="eti t-12">Fase 5 · Calidad</span><span class="val">QA en navegador y pendientes</span></a>
+    </nav>
+  </div>
+</section>
+
+<!-- FASE 1A: AUDITORÍA -->
+<section class="doc" id="auditoria" aria-labelledby="t-aud">
+  <div class="marco">
+    <div class="cabeza-lamina">
+      <div class="cabeza-lamina__izq">
+        <p class="epigrafe">Fase 1 · Diagnóstico inicial</p>
+        <h2 class="d-64" id="t-aud">Converger lo mejor de dos líneas <span class="acento">en una sola marca</span>.</h2>
+      </div>
+      <p class="texto">El proyecto partía de dos propuestas separadas —la maqueta «La E en obra» y las pantallas del Figma corregidas— con un buen sistema base pero con fricciones en impacto inicial, descubrimiento y reescalado fotográfico.</p>
+    </div>
+
+    <div class="cuatro">
+      <div>
+        <h3>Qué conservamos</h3>
+        <ul>
+          <li>Paleta oficial de 4 roles con granate <code>#a91831</code>.</li>
+          <li>Titular mixto y escala estricta en múltiplos de 4.</li>
+          <li>Honestidad radical con datos (<code>por confirmar</code>).</li>
+          <li>HTML, CSS y JS puro sin dependencias.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Qué corregimos</h3>
+        <ul>
+          <li>Portada sin fotografía humana ni presencia aspiracional.</li>
+          <li>División entre buscador por momento y explorador amplio.</li>
+          <li>Imágenes medianas mostradas por encima de su tamaño nativo.</li>
+          <li>Inconsistencia de CTA en <code>programa.html</code>.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Qué incorporamos</h3>
+        <ul>
+          <li>Contraste rítmico entre registro editorial y funcional.</li>
+          <li>Puertas de acceso por nivel tras el primer pantallazo.</li>
+          <li>Buscador libre + filtros combinados de 14 programas.</li>
+          <li>JSON-LD, Open Graph y pie institucional completo.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ventaja diferencial</h3>
+        <ul>
+          <li>Aval de dos universidades públicas (UM y UPCT).</li>
+          <li>Fundación Universidad Empresa desde 1988.</li>
+          <li>Directivos en activo en el aula y el claustro.</li>
+          <li>Proyección global: Europa, América, China, India y África.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tabla-desliza">
+      <table class="tabla">
+        <caption>Diagnóstico por disciplina y decisión aplicada en el rediseño</caption>
+        <thead>
+          <tr>
+            <th scope="col">Dimensión</th>
+            <th scope="col">Estado previo</th>
+            <th scope="col">Solución implementada</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Dirección de arte</th>
+            <td>Portada exclusivamente vectorial en rojo plano; el plano arquitectónico enfriaba el prestigio internacional.</td>
+            <td>Portada editorial asimétrica (gradiente granate↔tinta oficial), marca de agua de la E y fotografía real con esquinas suaves.</td>
+          </tr>
+          <tr>
+            <th scope="row">Descubrimiento</th>
+            <td>9 filas en <code>index.html</code> sin búsqueda libre ni filtro por modalidad; explorador separado en <code>figma/</code>.</td>
+            <td>Puertas por nivel + explorador unificado de 14 programas filtrable por texto, momento, tipo y modalidad, paginado a 8.</td>
+          </tr>
+          <tr>
+            <th scope="row">Fotografía y activos</th>
+            <td>Las fotografías iniciales no superaban los 830 px y faltaban sellos oficiales vectoriales/PNG.</td>
+            <td>Integradas fotografías optimizadas (1.200–1.400 px) de la biblioteca <code>ENAE Studio/recursos</code> (Edificio ENAE e Imágenes de recursos) y sellos oficiales de Forbes, QS, El Mundo, AACSB, EFMD y CLADEA.</td>
+          </tr>
+          <tr>
+            <th scope="row">Conversión (CRO)</th>
+            <td><code>programa.html</code> alternaba «Descarga el programa» con «Recibe el programa».</td>
+            <td>Unificación estricta a «Recibe el programa» (y «Recibe el programa y el precio» en ficha) con un único formulario por página.</td>
+          </tr>
+          <tr>
+            <th scope="row">SEO y accesibilidad</th>
+            <td>Sin datos estructurados; anclajes de ficha parcialmente cubiertos por las dos barras fijas.</td>
+            <td>JSON-LD (<code>EducationalOrganization</code> y <code>Course</code>), Open Graph, <code>scroll-padding-top: 144px</code> y modo <code>?reposo</code> sin transiciones.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FASE 1B: BENCHMARKING COMPETITIVO -->
+<section class="doc lamina--vegetal" id="competencia" aria-labelledby="t-comp">
+  <div class="marco">
+    <div class="cabeza-lamina">
+      <div class="cabeza-lamina__izq">
+        <p class="epigrafe">Fase 1 · Análisis de la competencia</p>
+        <h2 class="d-64" id="t-comp">Estándar internacional, <span class="acento">personalidad propia</span>.</h2>
+      </div>
+      <p class="texto">Estudiamos las cuatro escuelas de referencia sin copiar sus plantillas: extraemos patrones probados de navegación y conversión y los traducimos al lenguaje visual único de ENAE.</p>
+    </div>
+
+    <div class="comp-grid">
+      <article class="comp-card">
+        <div class="comp-card__cab">
+          <h3>ESADE</h3>
+          <span>esade.edu</span>
+        </div>
+        <dl>
+          <div>
+            <dt>Mejor práctica detectada</dt>
+            <dd>Dirección de arte editorial sobria, gran aire tipográfico, navegación estructurada por etapa académica y equilibrio entre prestigio institucional y propósito global.</dd>
+          </div>
+          <div>
+            <dt>Aplicación propia en ENAE</dt>
+            <dd>Portada editorial asimétrica de gran formato, jerarquía tipográfica con serif itálica de acento y separación rigurosa entre rankings oficiales y redes académicas.</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="comp-card">
+        <div class="comp-card__cab">
+          <h3>EAE Business School</h3>
+          <span>eae.es</span>
+        </div>
+        <dl>
+          <div>
+            <dt>Mejor práctica detectada</dt>
+            <dd>Descubrimiento sin fricción desde el primer pantallazo, buscador de programas ágil, foco en empleabilidad, comunidad internacional y captación omnicanal.</dd>
+          </div>
+          <div>
+            <dt>Aplicación propia en ENAE</dt>
+            <dd>Selector por momento profesional en hero + explorador interactivo por palabra clave, tipo y modalidad; visibilidad de la Agencia de Colocación y proyección global en América, China, India y África.</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="comp-card">
+        <div class="comp-card__cab">
+          <h3>ESIC</h3>
+          <span>esic.edu</span>
+        </div>
+        <dl>
+          <div>
+            <dt>Mejor práctica detectada</dt>
+            <dd>Conexión tangible con empresas reales, claridad en modalidades presenciales/live y fichas de programa muy ordenadas con subnavegación fija.</dd>
+          </div>
+          <div>
+            <dt>Aplicación propia en ENAE</dt>
+            <dd>Recorrido interactivo «Lo aprendes hoy, lo usas mañana» (presencial vs. Virtual Live), cuadrícula de patronato/empresas y ficha con autodiagnóstico «¿Es para ti?».</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="comp-card">
+        <div class="comp-card__cab">
+          <h3>UCAM</h3>
+          <span>ucam.edu</span>
+        </div>
+        <dl>
+          <div>
+            <dt>Mejor práctica detectada</dt>
+            <dd>Claridad institucional en el aval universitario, transparencia en plazos de matrícula, ayudas y orientación directa para estudiantes internacionales.</dd>
+          </div>
+          <div>
+            <dt>Aplicación propia en ENAE</dt>
+            <dd>Posicionamiento diferencial visible desde el primer segundo: <strong>Universidad de Murcia + UPCT + Fundación Universidad Empresa (1988)</strong> y ruta internacional con becas MESCYT y PRONABEC.</dd>
+          </div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FASE 2: ESTRATEGIA Y DIRECCIÓN DE ARTE -->
+<section class="doc" id="direccion" aria-labelledby="t-dir">
+  <div class="marco">
+    <div class="cabeza-lamina">
+      <div class="cabeza-lamina__izq">
+        <p class="epigrafe">Fase 2 · Estrategia y dirección de arte</p>
+        <h2 class="d-64" id="t-dir">Dos registros oficiales, <span class="acento">un mismo ADN</span>.</h2>
+      </div>
+      <p class="texto">La nueva web alterna momentos aspiracionales de alto impacto con bloques funcionales limpios y escaneables, siguiendo fielmente el Manual de Identidad Corporativa de ENAE.</p>
+    </div>
+
+    <div class="registros">
+      <article class="registro">
+        <div class="registro__muestra registro__muestra--editorial">
+          <p>Aprende a dirigir <span class="acento">con quienes ya dirigen.</span></p>
+        </div>
+        <div class="registro__cuerpo">
+          <h3>Registro Editorial / Premium</h3>
+          <p>Reservado a los momentos de impacto y convicción: portada principal, puente internacional en tinta <code>#202221</code> y cierre de admisiones.</p>
+          <ul class="registro__etiquetas">
+            <li>Gradiente granate ↔ tinta</li>
+            <li>Watermark angular de la E</li>
+            <li>Titular mixto + serif itálica</li>
+            <li>Fotografía con esquinas un poco redondeadas</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="registro">
+        <div class="registro__muestra registro__muestra--funcional">
+          <p>Próximos inicios <span class="acento">y programas.</span></p>
+        </div>
+        <div class="registro__cuerpo">
+          <h3>Registro Funcional / Corporativo</h3>
+          <p>Aplicado a las zonas de exploración, decisión y lectura prolongada: puertas por nivel, explorador de programas, mosaico de pruebas, semana, empresas y ficha de programa.</p>
+          <ul class="registro__etiquetas">
+            <li>Blanco plano y azul gris #dee5ec</li>
+            <li>Cero gradientes decorativos</li>
+            <li>Granate solo como acento y CTA</li>
+            <li>Tablas, filtros y cifras claras</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <h3>Públicos objetivo y recorridos de conversión</h3>
+    <div class="tabla-desliza">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th scope="col">Perfil</th>
+            <th scope="col">Pregunta clave</th>
+            <th scope="col">Recorrido en la web</th>
+            <th scope="col">Conversión esperada</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Acabo la carrera</th>
+            <td>¿Qué máster impulsa mi empleabilidad y cuándo empieza?</td>
+            <td>Hero («Acabo la carrera») → Explorador filtrado → Ficha de programa</td>
+            <td>Recibe el programa y el precio</td>
+          </tr>
+          <tr>
+            <th scope="row">Quiero crecer</th>
+            <td>¿Puedo compaginarlo con mi trabajo? ¿Tiene aval oficial?</td>
+            <td>Puertas por nivel → «Cómo se estudia» → Aval UM/UPCT</td>
+            <td>Recibe el programa / Admisiones</td>
+          </tr>
+          <tr>
+            <th scope="row">Ya dirijo</th>
+            <td>¿Qué nivel tienen mis compañeros y el claustro?</td>
+            <td>Hero («Ya dirijo») → Mosaico «8 de 10» y claustro en activo → Executive MBA</td>
+            <td>Habla con admisiones</td>
+          </tr>
+          <tr>
+            <th scope="row">Formo a mi equipo</th>
+            <td>¿Ofrecéis formación a medida para empresas?</td>
+            <td>Hero («Formo a mi equipo») → Sección «Empresas» y patronato → Formulario</td>
+            <td>Consulta formación in company</td>
+          </tr>
+          <tr>
+            <th scope="row">Estudiante internacional</th>
+            <td>¿Qué becas, visado o modalidad Virtual Live existen?</td>
+            <td>Menú Internacional → Mapa Latinoamérica y becas MESCYT/PRONABEC</td>
+            <td>Ruta internacional / Admisiones</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FASE 3: ARQUITECTURA Y DISEÑO POR SECCIÓN -->
+<section class="doc lamina--vegetal" id="arquitectura" aria-labelledby="t-arq">
+  <div class="marco">
+    <div class="cabeza-lamina">
+      <div class="cabeza-lamina__izq">
+        <p class="epigrafe">Fase 3 · Arquitectura de información</p>
+        <h2 class="d-64" id="t-arq">Cinco puertas claras <span class="acento">y diez láminas</span>.</h2>
+      </div>
+      <p class="texto">Menú principal depurado según <code>AGENTS.md</code>, acompañado de acceso rápido a Alumni y un único botón principal «Recibe el programa» visible en todo momento.</p>
+    </div>
+
+    <div class="mapa-nav" aria-label="Mapa de navegación principal">
+      <div>
+        <h3>Programas</h3>
+        <ul>
+          <li>Másteres universitarios</li>
+          <li>Másteres propios</li>
+          <li>MBA y ejecutivos</li>
+          <li>Cursos especializados</li>
+          <li>Buscador y calendario</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Cómo se estudia</h3>
+        <ul>
+          <li>Horario según programa y edición</li>
+          <li>Presencial en Espinardo</li>
+          <li>Virtual Live en directo</li>
+          <li>Ayudas de alojamiento</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Empresas</h3>
+        <ul>
+          <li>Formación in company</li>
+          <li>Patronato y empresas socias</li>
+          <li>Asociación Alumni (1.174)</li>
+          <li>Agencia de Colocación</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Internacional</h3>
+        <ul>
+          <li>Europa, América, China, India y África</li>
+          <li>Programas en español e inglés</li>
+          <li>Becas MESCYT, PRONABEC, Columbus y Erasmus</li>
+          <li>Ruta internacional y visado</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Sobre ENAE</h3>
+        <ul>
+          <li>Fundación desde 1988</li>
+          <li>Aval UM y UPCT</li>
+          <li>Rankings (Forbes, QS, El Mundo)</li>
+          <li>Membresías (AACSB, EFMD, CLADEA)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Arquitectura de secciones de la Home (<code>index.html</code>)</h3>
+    <div class="tabla-desliza">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Bloque</th>
+            <th scope="col">Registro</th>
+            <th scope="col">Objetivo UX y conversión</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>01</td><th scope="row">Portada editorial + Próximos eventos</th><td><span class="tag tag--ed">Editorial · Blanco</span></td><td>Un solo foco visual: tipografía mixta <code>LEAD your FUTURE</code>, retrato real de alumna ENAE, columna editorial, banner de próximos eventos con controles manuales + próximo inicio y franja estática de avales.</td></tr>
+          <tr><td>02</td><th scope="row">Carrusel orbital de 9 áreas</th><td><span class="tag tag--osc">Editorial · Tinta</span></td><td>Las 9 áreas oficiales con fotografía contextual, rueda orbital en escritorio, pestañas en móvil y salto filtrado al catálogo.</td></tr>
+          <tr><td>03</td><th scope="row">Programas para 2027 + Orientador bajo demanda</th><td><span class="tag tag--fn">Funcional · Azul gris</span></td><td>Explorador tabular numerado filtrable por texto, perfil, tipo y modalidad, con orientador guiado en 2 pasos desplegable bajo demanda.</td></tr>
+          <tr><td>04</td><th scope="row">ENAE en cifras + Por qué ENAE (01–04)</th><td><span class="tag tag--ed">Granate + Blanco</span></td><td>Banda granate con métricas verificadas (`38+`, `UM + UPCT`, `1.174`, `Top 35`) y 4 razones numeradas con galería fotográfica real.</td></tr>
+          <tr><td>05</td><th scope="row">Cómo se estudia (clase → práctica → aplicación)</th><td><span class="tag tag--fn">Funcional · Azul gris</span></td><td>Conmutador presencial / Virtual Live en 3 tarjetas equilibradas e información de alojamiento.</td></tr>
+          <tr><td>06</td><th scope="row">Red empresarial y patronato</th><td><span class="tag tag--fn">Funcional · Blanco</span></td><td>Empresas socias, Alumni (1.174), Agencia de Colocación nº 1400000046, instituciones (`UM`, `UPCT`, `FUERM`, `Panamerican University`) y bloque B2B.</td></tr>
+          <tr><td>07</td><th scope="row">Proyección Global</th><td><span class="tag tag--osc">Editorial · Tinta</span></td><td>Mapa mundial real desde Murcia hacia América, China, India y África, 4 bloques regionales con banderas y acompañamiento de visado.</td></tr>
+          <tr><td>08</td><th scope="row">Voces, Reconocimientos y Más ENAE</th><td><span class="tag tag--fn">Funcional · Blanco</span></td><td>Testimonio destacado (ENAE Studio) + lista editorial de 3 voces en filetes, 4 rankings, banda AACSB/EFMD/CLADEA/ISO y tríada Columbus · Agenda · Empresas.</td></tr>
+          <tr><td>09</td><th scope="row">Contacto y solicitud</th><td><span class="tag tag--ed">Editorial</span></td><td>Titular «Habla con admisiones en Murcia u online», único formulario («Recibe el programa»), canales directos y horario oficial L–V 9:00–14:00.</td></tr>
+          <tr><td>10</td><th scope="row">Pie institucional</th><td><span class="tag tag--osc">Tinta</span></td><td>Marca monumental <code>ENAE</code>, firma «Are you ready?», 4 columnas de navegación, datos legales/adscripción y barra móvil contextual.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Criterios para páginas interiores (<code>programa.html</code>)</h3>
+    <p class="texto">La ficha de programa sigue el orden real de decisión del candidato sin repeticiones: cabecera con badges de modalidad, migas de pan y cajetín de datos clave, subnavegación fija, resultados de aprendizaje numerados (01–05), autodiagnóstico «¿Es para ti?», plan de estudios numerado en acordeón, claustro en activo, formato, perfil de promoción, inversión/becas, admisión en 4 pasos, preguntas frecuentes y cierre con asesora y único formulario («Recibe el programa y el precio»).</p>
+  </div>
+</section>
+
+<!-- FASE 4: SISTEMA DE DISEÑO EN VIVO -->
+<section class="doc" id="sistema" aria-labelledby="t-sis">
+  <div class="marco">
+    <div class="cabeza-lamina">
+      <div class="cabeza-lamina__izq">
+        <p class="epigrafe">Fase 4 · Sistema de diseño</p>
+        <h2 class="d-64" id="t-sis">Coherencia visual <span class="acento">y escalabilidad</span>.</h2>
+      </div>
+      <p class="texto">Tokens centralizados en <code>css/obra.css</code> compartidos por la home, la ficha, este documento y las pantallas de Figma. Cero valores arbitrarios fuera de la escala de marca.</p>
+    </div>
+
+    <h3>Paleta oficial de cuatro roles</h3>
+    <div class="paleta">
+      <div style="background:#a91831;color:#fff"><strong>Granate</strong><p>#a91831 · Color primario y acento de marca. Contraste con blanco: 7,3:1 (AAA). Hover: #7d1124.</p></div>
+      <div style="background:#202221;color:#fff"><strong>Tinta</strong><p>#202221 · Texto principal, estructura y láminas editoriales oscuras. Contraste sobre blanco: 16:1.</p></div>
+      <div style="background:#dee5ec"><strong>Azul gris</strong><p>#dee5ec · Fondos funcionales suaves y bloques de descanso. Tinta encima: 12,6:1 · Granate: 5,8:1.</p></div>
+      <div style="background:#fff"><strong>Blanco</strong><p>#ffffff · Lienzo base y espacio en blanco. Grises #404040 y #999999 como variantes de la base.</p></div>
+    </div>
+
+    <h3>Escala tipográfica (múltiplos de 4 · medida 62ch)</h3>
+    <div class="escala">
+      <div><span class="eti">Display 96 / 80 · SF UI Display Black</span><span class="titular d-48">Aprende a dirigir</span></div>
+      <div><span class="eti">Acento editorial · Open Sans itálica</span><span class="d-48 acento">con quienes ya dirigen.</span></div>
+      <div><span class="eti">Display 64 / 48 / 40 · Secciones</span><span class="titular d-40">Próximos inicios y programas.</span></div>
+      <div><span class="eti">28 / 24 · Subtítulos (16 × 1,618)</span><span class="t-28 titular">Universidad y empresa desde 1988</span></div>
+      <div><span class="eti">20 · Entradillas · Open Sans</span><span class="t-20">Presencial en Espinardo o Virtual Live en directo.</span></div>
+      <div><span class="eti">16 · Cuerpo · Open Sans Light · lh 1,5</span><span>Texto corrido entre 45 y 75 caracteres por línea para máxima legibilidad.</span></div>
+      <div><span class="eti">12 · Epígrafes, estados y fuentes</span><span class="t-12 negrita">FUENTE: ENAE.ES · CONSULTADO EL 16/12/2026</span></div>
+    </div>
+    <p class="fuente">Tipografías locales activas: <code>SF UI Display</code> y <code>Open Sans</code> (Light, Bold, ExtraBold, Italic y SemiBoldItalic en <code>fonts/</code>).</p>
+
+    <h3>Componentes reutilizables en vivo</h3>
+    <div class="muestra-comp" aria-label="Muestra de componentes interactivos">
+      <a class="boton boton--primario" href="index.html#contacto">Recibe el programa <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+      <span class="boton boton--primario is-hover">Hover</span>
+      <span class="boton boton--primario is-foco">Foco teclado</span>
+      <a class="boton boton--borde" href="index.html#inicios">Ver programas</a>
+      <a class="enlace" href="index.html#contacto">Habla con admisiones <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+      <span class="estado estado--pronto">Empieza en 40 días</span>
+      <span class="estado">Inscripción abierta</span>
+    </div>
+  </div>
+</section>
+
+<!-- FASE 5: REVISIÓN, QA Y PENDIENTES -->
+<section class="doc lamina--tinta" id="revision" aria-labelledby="t-rev">
+  <div class="marco">
+    <div class="cabeza-lamina">
+      <div class="cabeza-lamina__izq">
+        <p class="epigrafe">Fase 5 · Revisión y optimización</p>
+        <h2 class="d-64" id="t-rev">Verificado en navegador, <span class="acento">listo para contenidos</span>.</h2>
+      </div>
+      <p class="texto">Todo el rediseño ha sido auditado en escritorio (1440 px), tableta (1024 px) y móvil (375 px) comprobando contraste, interactividad, ausencia de errores y nitidez fotográfica.</p>
+    </div>
+
+    <div class="check-cols">
+      <div class="check-caja">
+        <h3>Comprobado y validado en QA</h3>
+        <ul class="lista-check">
+          <li class="hecho">Cero desborde horizontal a 1440 px, 1024 px y 375 px en <code>index.html</code> y <code>programa.html</code>.</li>
+          <li class="hecho">Cero errores de consola y cero fallos de red en todas las páginas.</li>
+          <li class="hecho">Cero imágenes reescaladas por encima de su resolución natural en la home.</li>
+          <li class="hecho">Buscador de texto, filtros combinados, paginación «Ver todos» y puertas rápidas operativos.</li>
+          <li class="hecho">Conmutador «En el aula / En directo online», test «¿Es para ti?», acordeones y validación de formularios verificados.</li>
+          <li class="hecho">Accesibilidad: salto al contenido, foco visible, menú móvil con trampa de foco y soporte <code>prefers-reduced-motion</code> y <code>?reposo</code>.</li>
+          <li class="hecho">Sincronización verificada entre <code>rediseno/</code> y la raíz del proyecto.</li>
+        </ul>
+      </div>
+
+      <div class="check-caja">
+        <h3>Pendiente antes de paso a producción</h3>
+        <ul class="lista-check">
+          <li>Confirmar con ENAE las cifras y fechas marcadas como <code>por confirmar</code> (precios, ediciones, posición exacta en QS, sello ISO y listado vigente de patronos).</li>
+          <li>Aportar sesión fotográfica propia en alta resolución (≥ 1.600 px) y retratos del claustro con cesión de derechos.</li>
+          <li>Validar licencia web de <code>SF UI Display</code> antes de publicación en producción.</li>
+          <li>Optimizar fuentes a WOFF2 con subconjuntos e imágenes a AVIF/WebP responsivos.</li>
+          <li>Conectar el formulario único al CRM de admisiones de ENAE y validar en dispositivos reales (iOS/Android) y lectores de pantalla.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="marco">
+    <div class="pie__cab">
+      <p class="pie__firma">Are <span class="acento">you</span> ready?</p>
+      <a class="boton boton--claro" href="index.html">Ir a la home rediseñada <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+    </div>
+    <div class="pie__cols">
+      <div><h2>Prototipos</h2><ul><li><a href="index.html">Home rediseñada</a></li><li><a href="programa.html">Ficha de programa</a></li><li><a href="estrategia.html">Documento de estrategia</a></li></ul></div>
+      <div><h2>Este documento</h2><ul><li><a href="#auditoria">Fase 1 · Auditoría</a></li><li><a href="#competencia">Fase 1 · Competencia</a></li><li><a href="#direccion">Fase 2 · Dirección de arte</a></li><li><a href="#arquitectura">Fase 3 · Arquitectura</a></li></ul></div>
+      <div><h2>Sistema y QA</h2><ul><li><a href="#sistema">Fase 4 · Sistema de diseño</a></li><li><a href="#revision">Fase 5 · Revisión y QA</a></li><li><a href="index.html#inicios">Explorador de programas</a></li><li><a href="index.html#contacto">Formulario de admisiones</a></li></ul></div>
+      <div><h2>Contacto ENAE</h2><ul><li><a href="tel:+34968899899">968 899 899</a></li><li><a href="mailto:info@enae.es">info@enae.es</a></li><li>Edificio ENAE, Campus de Espinardo, 30100 Murcia</li></ul></div>
+    </div>
+    <div class="pie__datos">
+      <p><strong>Horario de atención</strong>Lunes a viernes, de 9:00 a 14:00.</p>
+      <p><strong>Empleabilidad oficial</strong>Agencia de colocación autorizada nº 1400000046.</p>
+      <p><strong>Adscripción académica</strong>Fundación Universidad Empresa de la Región de Murcia · Centro adscrito a la Universidad de Murcia y a la UPCT.</p>
+    </div>
+    <div class="pie__patronos">
+      <h2 id="pie-patronos">Patronos de ENAE</h2>
+      <ul aria-labelledby="pie-patronos">
+        <li><img src="img/patronos/patronos.svg#p-cajamurcia" alt="Fundación Cajamurcia" width="88" height="57" loading="lazy" decoding="async"></li>
+        <li><img src="img/patronos/patronos.svg#p-umu" alt="Universidad de Murcia" width="119" height="31" loading="lazy" decoding="async"></li>
+        <li><img src="img/patronos/patronos.svg#p-upct" alt="Universidad Politécnica de Cartagena" width="100" height="35" loading="lazy" decoding="async"></li>
+        <li><img src="img/patronos/patronos.svg#p-zambudio" alt="Grupo Zambudio" width="138" height="35" loading="lazy" decoding="async"></li>
+        <li><img src="img/patronos/patronos.svg#p-fuertes" alt="Grupo Fuertes" width="70" height="61" loading="lazy" decoding="async"></li>
+        <li><img src="img/patronos/patronos.svg#p-laverdad" alt="La Verdad" width="144" height="21" loading="lazy" decoding="async"></li>
+        <li><img src="img/patronos/patronos.svg#p-repsol" alt="Repsol" width="173" height="26" loading="lazy" decoding="async"></li>
+        <li><img src="img/patronos/patronos.svg#p-croem" alt="CROEM" width="80" height="35" loading="lazy" decoding="async"></li>
+        <li><img src="img/patronos/patronos.svg#p-santander" alt="Santander" width="142" height="27" loading="lazy" decoding="async"></li>
+        <li><img src="img/patronos/patronos.svg#p-vidal" alt="Vidal" width="80" height="37" loading="lazy" decoding="async"></li>
+        <li><img src="img/patronos/patronos.svg#p-terrapilar" alt="Terrapilar" width="163" height="32" loading="lazy" decoding="async"></li>
+        <li><img src="img/patronos/patronos.svg#p-info" alt="Instituto de Fomento de la Región de Murcia" width="92" height="51" loading="lazy" decoding="async"></li>
+        <li><img src="img/patronos/patronos.svg#p-zenith" alt="Zenith" width="145" height="29" loading="lazy" decoding="async"></li>
+      </ul>
+    </div>
+    <div class="pie__base">
+      <img src="img/logo-blanco.svg" alt="ENAE Business School" width="152" height="31">
+      <p style="margin:0">Documento estratégico de trabajo · Maqueta estática sin envío de datos.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/menu.js"></script>
+<script src="js/obra.js"></script>
+<script src="js/studio-sync.js"></script>
+</body>
+</html>

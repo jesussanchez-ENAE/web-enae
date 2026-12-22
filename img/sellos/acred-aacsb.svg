@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 84" width="280" height="84">
+  <circle cx="9" cy="9" r="9" fill="#A1C73F"/>
+  <circle cx="63" cy="9" r="9" fill="#0C6E63"/>
+  <path d="M0 27 H27 L48 48 L36 60 L18 42 V84 H0 Z" fill="#3FB8A8"/>
+  <path d="M72 27 H45 L24 48 L36 60 L54 42 V84 H72 Z" fill="#A1C73F"/>
+  <polygon points="36,36 48,48 36,60 24,48" fill="#0C6E63"/>
+  <text x="92" y="38" font-family="'Open Sans','SF UI Display',Arial,Helvetica,sans-serif" font-weight="600" font-size="27" fill="#0C6E63" letter-spacing="0.4">AACSB</text>
+  <text x="91" y="81" font-family="'Open Sans','SF UI Display',Arial,Helvetica,sans-serif" font-weight="700" font-size="47" fill="#0C6E63" letter-spacing="-0.8">Member</text>
+</svg>
