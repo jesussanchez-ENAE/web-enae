@@ -88,6 +88,9 @@ body.has-menu-v4 .portada-elias.portada {
 .en-relevo .he-portrait { translate: -20px 0; transition: opacity .5s ease, translate .7s var(--sale); }
 .en-relevo .he-portrait.is-activa { translate: 0 0; animation: he-relevo .9s var(--sale) .3s both; }
 @keyframes he-relevo { from { opacity: 0; translate: 24px 0; } to { opacity: 1; translate: 0 0; } }
+/* Foto más ancha: algo menor para no tapar «READY» ni el enlace del catálogo */
+.he-portrait--ancha { --talla: .92; }
+@media (max-width: 1179px) { .he-portrait.he-portrait--ancha { --talla: .86; left: 41%; } }
 .he-pausa { position: absolute; z-index: 4; right: 12px; bottom: 12px; }
 .he-pausa[hidden] { display: none; }
 
