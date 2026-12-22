@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta C · La E · ENAE</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/SIMBOLO_ENAE_FONDO_ROJO.svg">
+<link rel="stylesheet" href="../css/obra.css">
+<link rel="stylesheet" href="../css/home.css">
+<link rel="stylesheet" href="comun.css">
+<style>
+/* Un solo recorrido: la E de «ARE» crece con el scroll hasta ser el catálogo */
+.viaje { position: relative; }
+.escena { position: relative; background: var(--blanco); }
+.hueco-e { color: transparent; }
+.gran-e { display: flex; }
+.gran-e__lomo { flex: none; width: var(--lomo, 24%); background: var(--granate); color: var(--blanco); overflow: hidden; }
+.gran-e__lomo > div { width: 288px; height: 100%; padding: 32px 24px 32px 32px; display: flex; flex-direction: column; justify-content: space-between; }
+.gran-e__lomo h2 { font-size: 40px; line-height: 1; }
+.gran-e__lomo h2 .acento { display: block; margin-top: 4px; }
+.gran-e__lomo p { margin: 0; }
+.brazos { flex: 1; min-width: 0; margin-left: -1px; display: flex; flex-direction: column; gap: var(--hueco, 4%); }
+.brazo { position: relative; flex: 1 1 0; min-height: 0; background: var(--granate); color: var(--blanco); overflow: hidden; transition: flex-grow .7s var(--sale); }
+.brazo:nth-child(2) { width: var(--medio, 88%); }
+.brazo { border-radius: 0 var(--corte, 16px) var(--corte, 16px) 0; }
+.brazo.abierto { flex-grow: 3.2; }
+.brazo__foto { position: absolute; inset: 0; background: var(--tinta); clip-path: inset(0 0 0 100%); transition: clip-path .7s var(--sale); }
+.brazo__foto img { width: 100%; height: 100%; object-fit: cover; filter: var(--foto-bn); opacity: .28; }
+.brazo.abierto .brazo__foto { clip-path: inset(0); }
+.brazo__btn { position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 100%; padding: 0 32px; border: 0; background: none; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 24px; font: 900 64px/1 var(--f-display); letter-spacing: -.04em; }
+.brazo__btn small { font: italic 400 24px/1 var(--f-acento); letter-spacing: -.01em; }
+.brazo.abierto .brazo__btn { height: 96px; cursor: default; }
+.brazo__lista { position: absolute; z-index: 1; left: 32px; right: 32px; top: 96px; margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 32px; opacity: 0; visibility: hidden; transition: opacity .2s var(--sale), visibility 0s .2s; }
+.brazo.abierto .brazo__lista { opacity: 1; visibility: visible; transition: opacity .5s var(--sale) .2s, visibility 0s; }
+.brazo__lista li { break-inside: avoid; }
+.brazo__lista a { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.32); text-decoration: none; line-height: 1.3; }
+.brazo__lista a strong { transition: translate .3s var(--sale); }
+.brazo__lista a:hover strong { translate: 8px 0; text-decoration: underline; text-underline-offset: 4px; }
+.gran-e :focus-visible { outline-color: var(--blanco); outline-offset: -4px; }
+/* Mientras la E viaja no lleva texto: es una letra */
+.gran-e:not(.lista) .brazo__btn, .gran-e:not(.lista) .gran-e__lomo > div, .gran-e:not(.lista) .brazo__lista { opacity: 0; visibility: hidden; }
+.brazo__btn, .gran-e__lomo > div { transition: opacity .4s var(--sale); }
+
+@media (min-width: 1181px) {
+  .viaje { height: 260vh; }
+  .escena { position: sticky; top: var(--cab); height: calc(100vh - var(--cab)); overflow: hidden; }
+  .gran-e { position: absolute; z-index: 1; }
+  .portada-elias { position: absolute; inset: 0; background: none; }
+  .portada-elias .he-stage, .portada-elias .he-canvas { height: 100%; min-height: 0; }
+  .portada-elias .he-portrait { height: calc(100% - 64px); max-height: 852px; }
+  .portada-elias .he-giant-mid { top: 160px; z-index: 3; }
+  #programas { position: absolute; top: 150vh; }
+  body.reposo .viaje { height: auto; }
+  body.reposo .escena { height: auto; position: static; overflow: visible; }
+  body.reposo .portada-elias { position: relative; }
+  body.reposo .hueco-e { color: inherit; }
+  body.reposo .gran-e { position: relative; margin: 32px var(--margen); height: 720px; }
+  body.reposo #programas { top: 640px; }
+}
+@media (max-width: 1180px) {
+  .hueco-e { color: inherit; }
+  .gran-e { --lomo: 24px; margin: 32px var(--margen) 64px; flex-wrap: wrap; position: relative; padding-left: 24px; }
+  .gran-e::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 24px; background: var(--granate); }
+  .gran-e__lomo { width: 100%; background: none; color: var(--tinta); }
+  .gran-e__lomo > div { width: auto; padding: 0 0 24px 16px; gap: 8px; }
+  .gran-e__lomo h2 { color: var(--granate); }
+  .brazos { flex: 0 0 100%; margin-left: 0; gap: 16px; }
+  .brazo { flex: none; display: grid; }
+  .brazo__btn { position: relative; height: 88px; padding: 0 16px; font-size: 32px; }
+  .brazo__btn small { font-size: 20px; white-space: nowrap; }
+  .brazo__lista { position: relative; inset: 0; columns: 1; padding: 0 16px 16px; display: none; }
+  .brazo.abierto .brazo__lista { display: block; }
+  .brazo:nth-child(2).abierto { width: 100%; }
+  .brazo.abierto .brazo__btn { height: 88px; cursor: pointer; }
+  #programas { scroll-margin-top: var(--cab); }
+}
+@media (prefers-reduced-motion: reduce) { .gran-e * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="viaje" id="viaje">
+    <span id="programas"></span>
+    <div class="escena" id="escena">
+      <div id="portada"></div>
+      <section class="gran-e" id="e" aria-labelledby="titulo-e">
+        <div class="gran-e__lomo"><div><h2 id="titulo-e">Programas <span class="acento">para 2027</span></h2><p>Abre un brazo de la E y verás sus programas.</p></div></div>
+        <div class="brazos" id="brazos"></div>
+      </section>
+    </div>
+  </div>
+  <section class="p-fin lamina--vegetal"><div class="marco"><p>¿Dudas entre dos programas? Te ayudamos a elegir.</p><a class="boton boton--borde" href="../index.html#contacto">Habla con admisiones</a></div></section>
+</main>
+<script type="module">
+import { $, $$, montar, esc, quieto } from './comun.js';
+const { programas, portada } = await montar('C');
+if (quieto) document.body.classList.add('reposo');
+
+const BRAZOS = [['Másteres', (p) => /master|universitario/.test(p.tipo), '../img/recurso-campus-banderas.jpg'], ['Executive y MBA', (p) => p.tipo === 'executive', '../img/recurso-direccion.jpg'], ['Cursos', (p) => p.tipo === 'curso', '../img/aula.jpg']];
+$('#brazos').innerHTML = BRAZOS.map(([n, f, img], i) => {
+  const l = programas.filter(f);
+  return `<div class="brazo"><div class="brazo__foto"><img src="${img}" alt=""></div>
+    <h3 style="display:contents"><button type="button" class="brazo__btn" aria-expanded="false" aria-controls="b${i}"><span>${n}</span><small>${l.length} ${i === 1 ? 'opciones' : l.length === 1 ? 'programa' : 'programas'}</small></button></h3>
+    <ul class="brazo__lista" id="b${i}">${l.map((p) => `<li><a href="${p.href}"><span>${p.dia ? `${p.dia} ${p.mes}` : p.empresas ? 'Todo el año' : 'Por confirmar'}</span><strong>${esc(p.t)}</strong></a></li>`).join('')}</ul></div>`;
+}).join('');
+const brazos = $$('.brazo');
+const abrir = (b) => brazos.forEach((x) => { const si = x === b; x.classList.toggle('abierto', si); $('button', x).setAttribute('aria-expanded', si); });
+const ancho = matchMedia('(min-width: 1181px)');
+brazos.forEach((b) => {
+  $('button', b).addEventListener('click', () => abrir(!ancho.matches && b.classList.contains('abierto') ? null : b));
+  let t; b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && ancho.matches && E.classList.contains('lista')) t = setTimeout(() => abrir(b), 90); });
+  b.addEventListener('pointerleave', () => clearTimeout(t));
+});
+
+/* La letra: se mide la E real de «ARE» y se interpola hasta el marco completo */
+const E = $('#e'), escena = $('#escena'), viaje = $('#viaje'), are = $('.he-giant-first', portada);
+are.innerHTML = 'AR<span class="hueco-e">E</span>';
+const letra = $('.hueco-e', are);
+let ini, fin;
+const mezcla = (a, b, t) => a + (b - a) * t;
+function medir() {
+  if (!ancho.matches || quieto) { E.removeAttribute('style'); E.classList.add('lista'); return; }
+  const s = escena.getBoundingClientRect(), r = letra.getBoundingClientRect(), f = parseFloat(getComputedStyle(letra).fontSize);
+  // Caja de la mayúscula: SF UI Display Black mide 0,705 em de alto sobre la línea base
+  const cv = medir.cv ||= document.createElement('canvas').getContext('2d');
+  cv.font = `900 ${f}px SFUIDisplay`; const m = cv.measureText('E');
+  // Un punto sin alto apoyado en la línea da la base exacta de la letra
+  const punto = letra.appendChild(document.createElement('i')); punto.style.cssText = 'display:inline-block;width:0;height:0';
+  const alto = m.actualBoundingBoxAscent, base = punto.getBoundingClientRect().bottom; punto.remove();
+  ini = { x: r.left - s.left - m.actualBoundingBoxLeft, y: base - alto - s.top, w: m.actualBoundingBoxRight + m.actualBoundingBoxLeft, h: alto };
+  const mg = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--margen'));
+  fin = { x: mg, y: 24, w: s.width - mg * 2, h: s.height - 24 - 80 };
+  pintar();
+}
+function pintar() {
+  if (!ini || !ancho.matches || quieto) return;
+  const v = innerHeight, p0 = Math.min(1, Math.max(0, (scrollY - viaje.offsetTop) / v)), p = p0 < .5 ? 4 * p0 ** 3 : 1 - (-2 * p0 + 2) ** 3 / 2;
+  E.style.cssText = `left:${mezcla(ini.x, fin.x, p)}px;top:${mezcla(ini.y, fin.y, p)}px;width:${mezcla(ini.w, fin.w, p)}px;height:${mezcla(ini.h, fin.h, p)}px;` +
+    `--lomo:${mezcla(37, 21, p)}%;--hueco:${mezcla(ini.h * .165, 16, p)}px;--medio:${mezcla(92, 90, p)}%;--corte:${mezcla(0, 16, p)}px;z-index:${p > .02 ? 5 : 0}`;
+  portada.style.opacity = 1 - Math.min(1, p * 1.6);
+  portada.inert = p > .5;
+  const lista = p > .96;
+  if (lista !== E.classList.contains('lista')) { E.classList.toggle('lista', lista); E.inert = !lista; if (lista && !$('.abierto')) abrir(brazos[0]); if (!lista) abrir(null); }
+}
+E.inert = ancho.matches && !quieto;
+if (!ancho.matches || quieto) abrir(brazos[0]);
+await document.fonts.load('900 100px SFUIDisplay'); await document.fonts.ready;
+medir();
+addEventListener('resize', medir);
+addEventListener('scroll', pintar, { passive: true });
+</script>
+</body>
+</html>

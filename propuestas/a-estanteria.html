@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta A · La estantería · ENAE</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/SIMBOLO_ENAE_FONDO_ROJO.svg">
+<link rel="stylesheet" href="../css/obra.css">
+<link rel="stylesheet" href="../css/home.css">
+<link rel="stylesheet" href="comun.css">
+<style>
+.est { padding: var(--s-64) var(--margen) var(--s-96); background: var(--blanco); }
+
+/* La frase: tres palabras se cambian, el resto no se toca */
+.frase { margin: 0; font: 900 56px/1.2 var(--f-display); letter-spacing: -.035em; text-wrap: initial; }
+.frase > span { display: block; }
+.hueco { position: relative; display: inline-block; }
+.hueco__btn {
+  display: inline; padding: 0; border: 0; background: none; cursor: pointer; text-align: left;
+  font: italic 600 1em/1.2 var(--f-acento); letter-spacing: -.03em; color: var(--granate);
+  box-shadow: inset 0 -3px 0 var(--granate); transition: color .2s var(--sale), box-shadow .3s var(--sale);
+}
+.hueco__btn:hover, .hueco__btn[aria-expanded="true"] { color: var(--blanco); box-shadow: inset 0 -1.2em 0 var(--granate); }
+.hueco__lista {
+  position: absolute; z-index: 20; left: 0; top: calc(100% + 8px); min-width: 352px; margin: 0; padding: 8px 0 24px; list-style: none;
+  background: var(--tinta); color: var(--blanco); letter-spacing: -.01em;
+  border-radius: 16px;
+}
+.hueco__lista li { display: flex; justify-content: space-between; align-items: baseline; gap: 32px; padding: 8px 24px; font: 700 20px/1.3 var(--f-texto); cursor: pointer; }
+.hueco__lista li small { font: 300 16px/1.3 var(--f-texto); }
+.hueco__lista li.es-activa { background: var(--granate); }
+.hueco__lista li[data-n="0"] { color: rgba(255,255,255,.56); }
+.hueco__lista:focus { outline: none; }
+
+.est__meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 32px; min-height: 40px; margin: 24px 0 16px; }
+.est__cuenta { margin: 0; font-size: 20px; line-height: 1.3; }
+.est__cuenta strong { font-weight: 700; }
+.est__borrar { border: 0; background: none; padding: 8px 0; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+/* La estantería: 14 lomos; los que encajan sobresalen en granate, el resto se retira */
+.balda { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-end; gap: 4px; height: 416px; border-bottom: 2px solid var(--tinta); }
+.carp {
+  --c: 16px; position: relative; flex: 1 1 0; min-width: 48px; height: 100%; overflow: hidden; background: var(--granate); color: var(--blanco);
+  border-radius: 24px 24px 0 0; overflow: clip;
+  transition: flex-grow .6s var(--sale), flex-basis .6s var(--sale), height .6s var(--sale), background-color .3s var(--sale), color .3s var(--sale);
+}
+.carp.fuera { flex: 0 1 56px; height: 336px; background: var(--vegetal); color: var(--tinta); }
+.carp.abierta { --c: 32px; flex: 0 0 384px; height: 100%; background: var(--tinta); color: var(--blanco); }
+.carp__lomo {
+  position: absolute; inset: 0; width: 100%; padding: 24px 0; border: 0; background: none; cursor: pointer; text-align: left;
+  display: flex; align-items: center; transition: opacity .2s var(--sale);
+}
+.carp__lomo span { writing-mode: vertical-rl; transform: rotate(180deg); margin: auto auto 0; max-height: 100%; font: 700 16px/1.2 var(--f-display); letter-spacing: -.01em; text-wrap: balance; }
+.carp.abierta .carp__lomo { opacity: 0; pointer-events: none; }
+.carp__int { position: absolute; left: 0; top: 0; bottom: 0; width: 384px; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transition: opacity .2s var(--sale), visibility 0s .2s; }
+.carp.abierta .carp__int { opacity: 1; visibility: visible; transition: opacity .4s var(--sale) .16s, visibility 0s; }
+.carp__foto { height: 144px; flex: none; }
+.carp__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: var(--foto-bn); }
+.carp__txt { flex: 1; padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 8px; }
+.carp__txt h3 { font-size: 24px; line-height: 1.12; }
+.carp__txt p { margin: 0; }
+.carp__fecha { font-weight: 700; }
+.carp__txt .p-acciones { margin-top: auto; }
+.carp__txt .boton { min-height: 40px; }
+.carp :focus-visible { outline-color: var(--blanco); outline-offset: -4px; }
+.carp.fuera :focus-visible { outline-color: var(--granate); }
+
+@media (max-width: 1180px) {
+  .frase { font-size: 40px; }
+  .balda { display: grid; height: auto; gap: 4px; border: 0; }
+  .carp, .carp.fuera, .carp.abierta { height: auto; min-width: 0; }
+  .carp { display: grid; grid-template-rows: auto 0fr; transition: grid-template-rows .5s var(--sale), background-color .3s var(--sale); }
+  .carp.abierta { grid-template-rows: 0fr 1fr; }
+  .carp__lomo { position: static; min-height: 48px; padding: 12px 24px 12px 16px; overflow: hidden; }
+  .carp__lomo span { writing-mode: initial; transform: none; margin: 0; }
+  .carp.abierta .carp__lomo { min-height: 0; height: 0; padding: 0; }
+  .carp__int { position: static; width: auto; min-height: 0; overflow: hidden; }
+  .carp:not(.abierta) .carp__int { height: 0; }
+}
+@media (max-width: 720px) {
+  .est { padding: 48px var(--margen) 64px; }
+  .frase { font-size: 32px; }
+  .hueco { display: inline; position: static; }
+  .frase { position: relative; }
+  .hueco__lista { left: 0; right: 0; min-width: 0; top: calc(100% + 8px); }
+  .hueco__lista li { padding: 12px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .carp, .carp * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <div id="portada"></div>
+  <section class="est" id="programas" aria-labelledby="titulo-est">
+    <div class="marco">
+      <h2 class="sr" id="titulo-est">Programas para 2027: completa la frase</h2>
+      <div class="frase" id="frase">
+        <span>Quiero <span class="hueco" data-hueco="perfil"></span></span>
+        <span>con un programa de <span class="hueco" data-hueco="area"></span></span>
+        <span>en <span class="hueco" data-hueco="modo"></span></span>
+      </div>
+      <div class="est__meta">
+        <p class="est__cuenta" id="cuenta" aria-live="polite"></p>
+        <button type="button" class="est__borrar" id="borrar" hidden>Empezar de nuevo</button>
+      </div>
+      <ul class="balda" id="balda"></ul>
+    </div>
+  </section>
+  <section class="p-fin lamina--vegetal"><div class="marco"><p>¿Ninguna carpeta te encaja del todo? Cuéntanos qué buscas y lo vemos contigo.</p><a class="boton boton--borde" href="../index.html#contacto">Habla con admisiones</a></div></section>
+</main>
+<script type="module">
+import { $, $$, montar, esc, flecha } from './comun.js';
+const { programas } = await montar('A');
+
+const HUECOS = {
+  perfil: { nombre: 'Tu momento', op: [['', 'dar el siguiente paso'], ['carrera', 'empezar mi carrera'], ['crecer', 'crecer en mi trabajo'], ['dirijo', 'dirigir mejor'], ['equipo', 'formar a mi equipo']] },
+  area: { nombre: 'Área', op: [['', 'cualquier área'], ['finanzas', 'finanzas'], ['marketing', 'marketing'], ['datos', 'IA y datos'], ['internacional', 'negocio internacional'], ['operaciones', 'operaciones'], ['personas', 'liderazgo'], ['agro', 'agronegocios'], ['riesgos', 'riesgos'], ['direccion', 'dirección general']] },
+  modo: { nombre: 'Modalidad', op: [['', 'cualquier modalidad'], ['presencial', 'presencial'], ['virtual', 'Virtual Live'], ['semipresencial', 'semipresencial']] },
+};
+const eleccion = { perfil: '', area: '', modo: '' };
+const encaja = (p, e) => (!e.perfil || p.perfil.includes(e.perfil)) && (!e.area || p.areas.includes(e.area)) && (!e.modo || p.modos.includes(e.modo));
+
+/* --- Estantería --- */
+const balda = $('#balda');
+balda.innerHTML = programas.map((p) => `
+  <li class="carp" data-i="${p.i}">
+    <button type="button" class="carp__lomo" aria-expanded="false"><span>${esc(p.t)}</span></button>
+    <div class="carp__int">
+      <div class="carp__foto"><img src="${p.img}" alt="" loading="lazy"></div>
+      <div class="carp__txt">
+        <p class="carp__fecha">${p.dia ? `${p.dia} ${p.mes} · ` : ''}${p.estado}</p>
+        <h3>${esc(p.t)}</h3>
+        <p>${esc(p.modoTxt)}</p>
+        <div class="p-acciones"><a class="boton boton--claro" href="${p.href}">Ver ficha ${flecha}</a><a href="../index.html#contacto"><strong>Recibe el programa</strong></a></div>
+      </div>
+    </div>
+  </li>`).join('');
+const carpetas = $$('.carp', balda);
+function abrir(c) {
+  carpetas.forEach((x) => { const si = x === c; x.classList.toggle('abierta', si); $('.carp__lomo', x).setAttribute('aria-expanded', si); });
+}
+let espera;
+const raton = matchMedia('(hover: hover) and (min-width: 1181px)');
+carpetas.forEach((c) => {
+  const lomo = $('.carp__lomo', c);
+  lomo.addEventListener('click', () => { abrir(c); if (document.activeElement === lomo) $('a', c).focus({ preventScroll: true }); });
+  c.addEventListener('pointerenter', () => { if (raton.matches) { clearTimeout(espera); espera = setTimeout(() => abrir(c), 90); } });
+  c.addEventListener('pointerleave', () => clearTimeout(espera));
+});
+
+function pintar(e = eleccion) {
+  const si = programas.filter((p) => encaja(p, e));
+  carpetas.forEach((c, i) => c.classList.toggle('fuera', !si.includes(programas[i])));
+  const abierta = carpetas.findIndex((c) => c.classList.contains('abierta'));
+  if (!si.length) abrir(null); else if (abierta < 0 || !si.includes(programas[abierta])) abrir(carpetas[si[0].i]);
+  const total = programas.length, libre = !e.perfil && !e.area && !e.modo;
+  $('#cuenta').innerHTML = libre ? `<strong>${total} programas.</strong> Cambia una palabra y la estantería responde.`
+    : si.length ? `<strong>${si.length} de ${total}</strong> ${si.length === 1 ? 'encaja' : 'encajan'} con lo que buscas.`
+    : 'Ningún programa cumple las tres cosas. Cambia una palabra.';
+  $('#borrar').hidden = !Object.values(eleccion).some(Boolean);
+}
+
+/* --- Huecos de la frase: botón + listbox. Al recorrer opciones, la estantería ya se mueve --- */
+Object.entries(HUECOS).forEach(([k, h]) => {
+  const caja = $(`[data-hueco="${k}"]`);
+  caja.innerHTML = `<button type="button" class="hueco__btn" aria-haspopup="listbox" aria-expanded="false"></button>
+    <ul class="hueco__lista" role="listbox" tabindex="-1" aria-label="${h.nombre}" hidden>${h.op.map(([v, t], i) => `<li role="option" id="${k}-${i}" data-v="${v}"><span>${t}</span><small></small></li>`).join('')}</ul>`;
+  const btn = $('button', caja), ul = $('ul', caja), lis = $$('li', ul);
+  let act = 0;
+  h.pinta = () => { const o = h.op.find((x) => x[0] === eleccion[k]); btn.textContent = o[1]; btn.setAttribute('aria-label', `${h.nombre}: ${o[1]}. Cambiar`); };
+  const marcar = (i) => {
+    act = (i + lis.length) % lis.length;
+    lis.forEach((l, j) => l.classList.toggle('es-activa', j === act));
+    ul.setAttribute('aria-activedescendant', lis[act].id);
+    pintar({ ...eleccion, [k]: h.op[act][0] });
+  };
+  h.cierra = (foco) => { if (ul.hidden) return; ul.hidden = true; btn.setAttribute('aria-expanded', 'false'); pintar(); if (foco) btn.focus(); };
+  const elegir = (i) => { eleccion[k] = h.op[i][0]; h.pinta(); h.cierra(true); };
+  btn.addEventListener('click', () => {
+    if (!ul.hidden) return h.cierra(true);
+    Object.values(HUECOS).forEach((o) => o !== h && o.cierra());
+    lis.forEach((l, i) => {
+      const n = programas.filter((p) => encaja(p, { ...eleccion, [k]: h.op[i][0] })).length;
+      l.dataset.n = n; $('small', l).textContent = n; l.setAttribute('aria-selected', h.op[i][0] === eleccion[k]);
+    });
+    ul.hidden = false; btn.setAttribute('aria-expanded', 'true'); ul.focus({ preventScroll: true });
+    marcar(h.op.findIndex((x) => x[0] === eleccion[k]));
+  });
+  ul.addEventListener('keydown', (e) => {
+    const m = { ArrowDown: act + 1, ArrowUp: act - 1, Home: 0, End: lis.length - 1 };
+    if (e.key in m) { e.preventDefault(); marcar(m[e.key]); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegir(act); }
+    else if (e.key === 'Escape') h.cierra(true);
+    else if (e.key === 'Tab') h.cierra();
+  });
+  lis.forEach((l, i) => { l.addEventListener('pointermove', () => act !== i && marcar(i)); l.addEventListener('click', () => elegir(i)); });
+  h.pinta();
+});
+document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.hueco')) Object.values(HUECOS).forEach((h) => h.cierra()); });
+$('#borrar').addEventListener('click', () => { Object.keys(eleccion).forEach((k) => { eleccion[k] = ''; HUECOS[k].pinta(); }); pintar(); $('.hueco__btn').focus(); });
+pintar();
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuestas para la home · ENAE</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/SIMBOLO_ENAE_FONDO_ROJO.svg">
+<link rel="stylesheet" href="../css/obra.css">
+<link rel="stylesheet" href="comun.css">
+<style>
+.props { padding: var(--s-64) var(--margen) var(--s-96); }
+.props h1 { font-size: 64px; line-height: 1; letter-spacing: -.035em; margin-bottom: 16px; }
+.props__intro { font-size: 20px; line-height: 1.3; max-width: 56ch; margin: 0 0 64px; }
+.prop { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 64px; align-items: center; padding: 64px 0; border-top: 1px solid var(--linea-fuerte); }
+.prop__cap { display: block; background: var(--tinta); border-radius: 16px; overflow: hidden; }
+.prop__cap img { width: 100%; height: auto; transition: opacity .3s var(--sale); }
+.prop__cap:hover img { opacity: .8; }
+.prop h2 { font-size: 40px; line-height: 1.08; margin-bottom: 16px; }
+.prop p { margin: 0 0 16px; max-width: 52ch; }
+.prop dl { margin: 0 0 24px; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 16px; }
+.prop dt { font-weight: 700; } .prop dd { margin: 0; }
+@media (max-width: 900px) { .prop { grid-template-columns: 1fr; padding: 32px 0 48px; } .props h1 { font-size: 48px; } .props { padding-top: 48px; } .props__intro { margin-bottom: 32px; } }
+</style>
+</head>
+<body>
+<header class="p-cab"><a href="../index.html" aria-label="ENAE, volver a la home"><img src="../img/logo-blanco.svg" alt="ENAE International Business School" width="152" height="31"></a><a class="p-cab__cta" href="../index.html">Ver la home actual</a></header>
+<main class="props"><div class="marco">
+  <h1>Tres formas de <span class="acento">responder</span></h1>
+  <p class="props__intro">La portada pregunta «ARE you READY?» y se mantiene igual en las tres. Cambia lo que pasa después: cómo encuentra cada persona su programa.</p>
+
+  <article class="prop">
+    <a class="prop__cap" href="a-estanteria.html"><img src="cap/a.jpg" alt="Frase con tres palabras editables sobre una estantería de lomos granates" width="1280" height="808"></a>
+    <div><h2>A · La estantería</h2>
+      <p>El visitante completa una frase y los programas, que son lomos de la carpeta granate de la portada, sobresalen o se retiran.</p>
+      <dl><dt>Interacción</dt><dd>Al recorrer las opciones, la estantería ya se mueve, antes de elegir.</dd><dt>Informa</dt><dd>Los 14 programas y el resultado caben en una pantalla.</dd><dt>A vigilar</dt><dd>Los títulos en vertical se leen peor; por eso siempre hay una carpeta abierta.</dd></dl>
+      <a class="boton boton--primario" href="a-estanteria.html">Abrir la propuesta A</a></div>
+  </article>
+  <article class="prop">
+    <a class="prop__cap" href="b-indice.html"><img src="cap/b.jpg" alt="Lista tipográfica de programas sobre fondo tinta con una fila granate y su foto" width="1280" height="808"></a>
+    <div><h2>B · El índice</h2>
+      <p>Una lista con letra grande que sube sobre la portada. Lo que distingue a cada programa va en grande y el tipo de título, aparte y en fino.</p>
+      <dl><dt>Interacción</dt><dd>La foto acompaña al puntero, las filas se reordenan y el índice responde mientras escribes.</dd><dt>Informa</dt><dd>Es la más rápida para comparar fechas y áreas.</dd><dt>A vigilar</dt><dd>Es la más sobria: sin ratón pierde parte de la gracia.</dd></dl>
+      <a class="boton boton--primario" href="b-indice.html">Abrir la propuesta B</a></div>
+  </article>
+  <article class="prop">
+    <a class="prop__cap" href="c-la-e.html"><img src="cap/c.jpg" alt="La letra E a pantalla completa, con sus tres brazos convertidos en menú" width="1280" height="808"></a>
+    <div><h2>C · La E</h2>
+      <p>Al bajar, la «E» de «ARE» crece hasta llenar la pantalla. Sus tres brazos son másteres, executive y cursos.</p>
+      <dl><dt>Interacción</dt><dd>El scroll mueve la letra; al pasar por un brazo, se abre y enseña sus programas.</dd><dt>Informa</dt><dd>Ordena la oferta en tres puertas, pero no filtra por área ni modalidad.</dd><dt>A vigilar</dt><dd>Añade una pantalla de recorrido antes del catálogo. En móvil la E queda fija.</dd></dl>
+      <a class="boton boton--primario" href="c-la-e.html">Abrir la propuesta C</a></div>
+  </article>
+</div></main>
+</body>
+</html>

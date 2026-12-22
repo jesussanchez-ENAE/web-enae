@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta B · El índice · ENAE</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/SIMBOLO_ENAE_FONDO_ROJO.svg">
+<link rel="stylesheet" href="../css/obra.css">
+<link rel="stylesheet" href="../css/home.css">
+<link rel="stylesheet" href="comun.css">
+<style>
+/* El índice sube por encima de la portada como una hoja */
+@media (min-width: 1181px) { .portada-elias { position: sticky; top: var(--cab); z-index: 0; } }
+.ind { position: relative; z-index: 1; background: var(--tinta); color: var(--blanco); padding: var(--s-96) var(--margen) var(--s-128);
+  border-radius: 24px 24px 0 0; overflow: clip; }
+.ind :focus-visible { outline-color: var(--blanco); }
+.ind__cab { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: end; margin-bottom: 48px; }
+.ind__cab h2 { font-size: 96px; line-height: .96; letter-spacing: -.04em; }
+.ind__cab h2 .acento { display: block; margin-top: 8px; font-size: 64px; }
+.ind__buscar label { font-weight: 700; }
+.ind__buscar input { width: 100%; height: 64px; padding: 0; border: 0; border-bottom: 2px solid var(--blanco); border-radius: 0; background: none; color: var(--blanco); font: 300 32px/1.2 var(--f-texto); letter-spacing: -.02em; }
+.ind__buscar input::placeholder { color: rgba(255,255,255,.56); }
+.ind__buscar input:focus { outline: none; border-color: var(--granate); box-shadow: 0 2px 0 var(--granate); }
+.ind__mandos { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 48px; margin-bottom: 16px; }
+.ind__mandos fieldset { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0; padding: 0; border: 0; }
+.ind__mandos legend { float: left; padding: 8px 0; color: rgba(255,255,255,.72); }
+.ind__mandos label { position: relative; padding: 8px 0; font-weight: 700; cursor: pointer; box-shadow: inset 0 -2px 0 transparent; transition: box-shadow .2s var(--sale); }
+.ind__mandos label:hover { box-shadow: inset 0 -2px 0 rgba(255,255,255,.4); }
+.ind__mandos label:has(:checked) { box-shadow: inset 0 -2px 0 var(--blanco); }
+.ind__mandos label:has(:focus-visible) { outline: 2px solid var(--blanco); outline-offset: 4px; }
+.ind__mandos input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+.ind__mandos small { font: 300 12px/1 var(--f-texto); margin-left: 4px; }
+
+/* Filas: el tipo de título va aparte y en fino; lo que distingue a cada programa, en grande */
+.filas { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,.32); }
+.fila { position: relative; border-bottom: 1px solid rgba(255,255,255,.2); background: var(--tinta); }
+.fila__btn {
+  position: relative; width: 100%; min-height: 64px; padding: 8px 0; border: 0; background: none; text-align: left; cursor: pointer;
+  display: grid; grid-template-columns: 112px 184px minmax(0, 1fr) 208px 24px; gap: 24px; align-items: center;
+  transition: opacity .2s var(--sale), padding .5s var(--sale);
+}
+.fila__btn::before { content: ''; position: absolute; inset: 0 calc(var(--margen) * -1); background: var(--granate); transform: scaleY(0); transform-origin: 0 100%; transition: transform .4s var(--sale); }
+.fila__btn > * { position: relative; }
+.fila__fecha { font-weight: 700; }
+.fila__nucleo { font: 900 32px/1.05 var(--f-display); letter-spacing: -.03em; }
+.fila__mas { width: 24px; height: 24px; justify-self: end; }
+.fila__mas::before, .fila__mas::after { content: ''; position: absolute; left: 4px; right: 4px; top: 11px; height: 2px; background: currentColor; transition: transform .4s var(--sale); }
+.fila__mas::after { transform: rotate(90deg); }
+.fila.abierta .fila__mas::after { transform: rotate(0); }
+.fila.abierta .fila__btn::before, .fila__btn:focus-visible::before { transform: none; }
+.fila__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--sale); background: var(--granate); margin: 0 calc(var(--margen) * -1); padding: 0 var(--margen); }
+.fila__panel > div { overflow: hidden; visibility: hidden; transition: visibility 0s .5s; }
+.fila.abierta .fila__panel { grid-template-rows: 1fr; }
+.fila.abierta .fila__panel > div { visibility: visible; transition: none; }
+.fila__int { display: grid; grid-template-columns: 320px minmax(0, 1fr) auto; gap: 32px; align-items: end; padding: 16px 0 32px; }
+.fila__int img { width: 320px; height: 184px; object-fit: cover; filter: var(--foto-bn); border-radius: 16px; }
+.fila__int dl { margin: 0; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 16px; }
+.fila__int dt { font-weight: 700; } .fila__int dd { margin: 0; }
+@media (hover: hover) {
+  .fila__btn:hover::before { transform: none; }
+  .filas:has(.fila__btn:hover) .fila:not(:hover):not(.abierta) .fila__btn { opacity: .48; }
+  .fila__btn:hover { padding-left: 16px; }
+}
+.ind__vacio { margin: 32px 0; font-size: 20px; line-height: 1.3; }
+
+/* Foto que acompaña al puntero */
+.lupa { position: fixed; z-index: 30; left: 0; top: 0; width: 288px; height: 200px; pointer-events: none; opacity: 0; transition: opacity .2s var(--sale); }
+.lupa.on { opacity: 1; }
+.lupa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--foto-bn); border-radius: 16px; }
+.lupa img + img { animation: entra .5s var(--sale); }
+@keyframes entra { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+@media (hover: none), (max-width: 1180px) { .lupa { display: none; } }
+
+@media (max-width: 1180px) {
+  .ind { padding: 64px var(--margen) 96px; }
+  .ind__cab { grid-template-columns: 1fr; margin-bottom: 32px; }
+  .ind__cab h2 { font-size: 64px; } .ind__cab h2 .acento { font-size: 40px; }
+  .ind__mandos legend { float: none; padding: 0; }
+  .fila__btn { grid-template-columns: 88px minmax(0, 1fr) 24px; gap: 4px 16px; padding: 12px 0; }
+  .fila__fecha { grid-row: 1 / 3; align-self: start; }
+  .fila__pre { grid-column: 2; font-size: 12px; } .fila__nucleo { grid-column: 2; grid-row: 2; font-size: 24px; }
+  .fila__modo { display: none; } .fila__mas { grid-column: 3; grid-row: 1 / 3; }
+  .fila__int { grid-template-columns: 1fr; gap: 16px; align-items: start; }
+}
+@media (max-width: 720px) { .ind__cab h2 { font-size: 48px; } .ind__cab h2 .acento { font-size: 32px; } .ind__buscar input { font-size: 24px; } .fila__int img { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .ind * { transition: none !important; } .lupa img + img { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div id="portada"></div>
+  <section class="ind" id="programas" aria-labelledby="titulo-ind">
+    <div class="marco">
+      <div class="ind__cab">
+        <h2 id="titulo-ind">Programas <span class="acento">para 2027</span></h2>
+        <div class="ind__buscar"><label for="q">Escribe lo que te interesa</label><input id="q" type="search" placeholder="finanzas, IA, MBA…" autocomplete="off"></div>
+      </div>
+      <div class="ind__mandos">
+        <fieldset id="tipos"><legend>Ver</legend></fieldset>
+        <fieldset id="orden"><legend>Ordenar</legend>
+          <label><input type="radio" name="orden" value="fecha" checked>Por fecha</label>
+          <label><input type="radio" name="orden" value="area">Por área</label>
+          <label><input type="radio" name="orden" value="nombre">Por nombre</label>
+        </fieldset>
+      </div>
+      <p class="sr" id="cuenta" aria-live="polite"></p>
+      <ul class="filas" id="filas"></ul>
+      <p class="ind__vacio" id="vacio" hidden>No hay programas con ese texto. Prueba con otra palabra o <a href="../index.html#contacto">habla con admisiones</a>.</p>
+    </div>
+  </section>
+</main>
+<div class="lupa" id="lupa" aria-hidden="true"></div>
+<script type="module">
+import { $, $$, montar, esc, norm, flecha, flip, quieto } from './comun.js';
+const { programas } = await montar('B');
+
+const TIPOS = [['', 'Todos', () => true], ['m', 'Másteres', (p) => /master|universitario/.test(p.tipo)], ['e', 'Executive y MBA', (p) => p.tipo === 'executive'], ['c', 'Cursos', (p) => p.tipo === 'curso']];
+$('#tipos').insertAdjacentHTML('beforeend', TIPOS.map(([v, t, f], i) => `<label><input type="radio" name="tipo" value="${v}"${i ? '' : ' checked'}>${t}<small>${programas.filter(f).length}</small></label>`).join(''));
+
+const ul = $('#filas');
+ul.innerHTML = programas.map((p) => `
+  <li class="fila" data-i="${p.i}">
+    <button type="button" class="fila__btn" aria-expanded="false" aria-controls="panel-${p.i}">
+      <span class="fila__fecha">${p.dia ? `${p.dia} ${p.mes}` : p.empresas ? 'Todo el año' : 'Por confirmar'}</span>
+      <span class="fila__pre">${esc(p.prefijo)}</span>
+      <span class="fila__nucleo">${esc(p.nucleo)}</span>
+      <span class="fila__modo">${esc(p.area)}</span>
+      <span class="fila__mas" aria-hidden="true"></span>
+    </button>
+    <div class="fila__panel" id="panel-${p.i}"><div><div class="fila__int">
+      <img src="${p.img}" alt="" loading="lazy" width="320" height="184">
+      <dl><dt>Inicio</dt><dd>${p.dia ? `${p.dia} ${p.mes} · ` : ''}${p.estado}</dd><dt>Modalidad</dt><dd>${esc(p.modoTxt)}</dd><dt>Título</dt><dd>${esc(p.tipoTxt)}</dd></dl>
+      <div class="p-acciones"><a class="boton boton--claro" href="${p.href}">Ver ficha ${flecha}</a><a href="../index.html#contacto"><strong>Recibe el programa</strong></a></div>
+    </div></div></div>
+  </li>`).join('');
+const filas = $$('.fila', ul);
+
+ul.addEventListener('click', (e) => {
+  const b = e.target.closest('.fila__btn'); if (!b) return;
+  const f = b.parentElement, abre = !f.classList.contains('abierta');
+  filas.forEach((x) => { const si = x === f && abre; x.classList.toggle('abierta', si); $('.fila__btn', x).setAttribute('aria-expanded', si); });
+  $('#lupa').classList.remove('on');
+});
+
+const claves = { fecha: (p) => p.inicio || (p.empresas ? 'z' : 'y'), area: (p) => norm(p.area), nombre: (p) => norm(p.nucleo) };
+function aplicar() {
+  const q = norm($('#q').value).split(/\s+/).filter(Boolean), tipo = TIPOS.find((t) => t[0] === $('[name=tipo]:checked').value)[2], k = claves[$('[name=orden]:checked').value];
+  let n = 0;
+  flip(filas, () => {
+    [...filas].sort((a, b) => { const x = k(programas[a.dataset.i]), y = k(programas[b.dataset.i]); return x < y ? -1 : x > y ? 1 : a.dataset.i - b.dataset.i; }).forEach((f) => ul.append(f));
+    filas.forEach((f) => { const p = programas[f.dataset.i]; f.hidden = !(tipo(p) && q.every((w) => p.buscar.includes(' ' + w))); if (!f.hidden) n++; });
+  });
+  $('#vacio').hidden = n > 0;
+  $('#cuenta').textContent = `${n} programas`;
+}
+$('#q').addEventListener('input', aplicar);
+$$('.ind__mandos input').forEach((i) => i.addEventListener('change', aplicar));
+
+/* La foto sigue al puntero con un poco de retraso; el bucle se para en cuanto llega */
+const lupa = $('#lupa'); let x = 0, y = 0, tx = 0, ty = 0, raf = 0, vista = null;
+function paso() {
+  const v = quieto ? 1 : 0.16; x += (tx - x) * v; y += (ty - y) * v;
+  lupa.style.transform = `translate(${x}px, ${y}px)`;
+  raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(paso) : 0;
+}
+ul.addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const f = e.target.closest('.fila__btn')?.parentElement;
+  if (!f || f.classList.contains('abierta')) { lupa.classList.remove('on'); return; }
+  // Sigue al puntero en horizontal; en vertical se apoya en la fila, para no tapar lo que se está leyendo
+  const r = f.getBoundingClientRect();
+  tx = Math.min(Math.max(e.clientX + 32, innerWidth * 0.62), innerWidth - 320); ty = r.top - 200 > 72 ? r.top - 200 : r.bottom;
+  if (!lupa.classList.contains('on')) { x = tx; y = ty; }
+  if (vista !== f) {
+    vista = f; const im = new Image(); im.src = programas[f.dataset.i].img; im.alt = ''; lupa.append(im);
+    while (lupa.children.length > 2) lupa.firstChild.remove();
+  }
+  lupa.classList.add('on'); if (!raf) raf = requestAnimationFrame(paso);
+});
+ul.addEventListener('pointerleave', () => lupa.classList.remove('on'));
+addEventListener('scroll', () => lupa.classList.remove('on'), { passive: true });
+aplicar();
+</script>
+</body>
+</html>
