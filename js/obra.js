@@ -83,7 +83,10 @@
     var actBarra = function () {
       var cierre = $('#contacto') || $('#descarga');
       var enCierre = cierre && cierre.getBoundingClientRect().top < window.innerHeight * 1.05;
-      barra.classList.toggle('is-visible', window.scrollY > 480 && !enCierre);
+      // En la ficha el formulario está en la portada: la barra sale cuando ya ha pasado
+      var solicitud = $('#solicitud');
+      var pasada = solicitud ? solicitud.getBoundingClientRect().bottom < 160 : window.scrollY > 480;
+      barra.classList.toggle('is-visible', pasada && !enCierre);
     };
     window.addEventListener('scroll', actBarra, { passive: true });
     actBarra();
@@ -376,14 +379,18 @@
       $$('input[name], select[name]', form).forEach(function (c) { if (!validar(c) && !primero) primero = c; });
       if (primero) { primero.focus(); return; }
       var nombre = (form.nombre && form.nombre.value.trim().split(' ')[0]) || '';
-      var existente = $('.formulario__ok', form);
+      // La ficha tiene el formulario en la portada y en el cierre: enviado uno, el otro también queda hecho
+      $$('form[data-lead], #formulario').forEach(function (f) {
+      var existente = $('.formulario__ok', f);
       if (existente) existente.remove();
       var ok = document.createElement('div');
       ok.className = 'formulario__ok'; ok.setAttribute('role', 'status'); ok.tabIndex = -1;
       ok.innerHTML = '<h4></h4><p>Prototipo: el formulario valida tus datos pero no envía nada. En la web real, recibirías el programa en tu correo en unos minutos.</p>';
       ok.querySelector('h4').textContent = 'Listo, ' + nombre + '.';
-      $$('.campo, .casilla, .formulario__envio, .formulario__sub', form).forEach(function (el) { el.hidden = true; });
-      form.appendChild(ok); ok.focus();
+      $$('.campo, .casilla, .formulario__envio, .formulario__sub', f).forEach(function (el) { el.hidden = true; });
+      f.appendChild(ok);
+      if (f === form) ok.focus();
+      });
     });
   });
 
@@ -402,6 +409,11 @@
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
     enlaces.forEach(function (a) { var s = $(a.getAttribute('href')); if (s) io2.observe(s); });
+  }
+
+  /* ---------- Ficha: en móvil el plan empieza plegado, para no alargar la página ---------- */
+  if (window.matchMedia('(max-width: 720px)').matches) {
+    $$('#plan details[open]').forEach(function (d) { d.removeAttribute('open'); });
   }
 
   /* ---------- Ficha: ¿es para ti? ---------- */

@@ -69,6 +69,8 @@
   function formatoLegible(p) {
     var hasC = p.campus && p.campus !== '—';
     var hasV = p.virtual && p.virtual !== '—';
+    // Másters: el primer precio vale para Presencial y Virtual Live; el segundo es Virtual Live + inmersión en España
+    if (hasC && hasV && p.kind === 'master') return 'Presencial o Virtual Live: ' + normPrecio(p.campus) + ' · Virtual Live + inmersión: ' + normPrecio(p.virtual);
     if (hasC && hasV) return 'Presencial (' + normPrecio(p.campus) + ') · Virtual Live (' + normPrecio(p.virtual) + ')';
     if (hasC) return 'Presencial · ' + normPrecio(p.campus);
     if (hasV) return 'Virtual Live · ' + normPrecio(p.virtual);
@@ -498,6 +500,61 @@
     }
   }
 
+
+  /* La página trae escrito el Máster en Negocios Internacionales con IA. Para cualquier otro programa
+     se oculta lo que solo vale para ese (data-solo-este) y se vacía lo que se va a rellenar. */
+  function vaciarFichaPropia() {
+    $$('[data-solo-este]').forEach(function (el) { el.hidden = true; });
+    $$('[data-otros-src]').forEach(function (el) { el.src = el.getAttribute('data-otros-src'); });
+    $$('[data-solo-otros]').forEach(function (el) { el.hidden = false; });
+    $$('[data-generico]').forEach(function (el) {
+      var partes = el.getAttribute('data-generico').split('|'); // «Titular|acento»
+      el.innerHTML = esc(partes[0]) + (partes[1] ? ' <span class="acento">' + esc(partes[1]) + '</span>' : '');
+    });
+    ['#resultados .resultados', '#plan .plan', '#profesorado .claustro'].forEach(function (sel) {
+      var el = $(sel);
+      if (el) { el.textContent = ''; el.classList.remove('claustro--lista'); }
+    });
+    ['#plan .bloque__cab .texto', '#profesorado .bloque__cab .texto'].forEach(function (sel) {
+      var el = $(sel);
+      if (el) el.textContent = '';
+    });
+  }
+
+  /* Una sección sin datos no se enseña con los de otro programa: se oculta, y su enlace también */
+  function ocultarVacios() {
+    [['#resultados', '.resultados'], ['#plan', '.plan'], ['#profesorado', '.claustro']].forEach(function (x) {
+      var sec = $(x[0]), caja = sec && $(x[1], sec);
+      if (caja && !caja.children.length) sec.hidden = true;
+    });
+    $$('.subnav li a').forEach(function (a) {
+      var sec = $(a.getAttribute('href'));
+      if (sec) a.parentNode.hidden = sec.hidden;
+    });
+  }
+
+  /* Los datos para Google del HTML son de un máster concreto: se cambian por los del programa que se ve */
+  function datosParaGoogle(p, cal) {
+    var iso = (cal && cal.startDate) || (p.calendar && p.calendar.startDate) || p.start || '';
+    var curso = {
+      '@context': 'https://schema.org', '@type': 'Course', name: p.name, inLanguage: p.lang === 'EN' ? 'en' : 'es',
+      description: p.desc || (p.name + ', programa de ENAE Business School en Murcia.'),
+      provider: { '@type': 'CollegeOrUniversity', name: 'ENAE International Business School', url: 'https://www.enae.es/' }
+    };
+    if (/^\d{4}-\d{2}-\d{2}/.test(iso)) {
+      var modos = [];
+      if (p.campus && p.campus !== '—') modos.push('Onsite');
+      if (p.virtual && p.virtual !== '—') modos.push('Online');
+      curso.hasCourseInstance = { '@type': 'CourseInstance', startDate: iso.slice(0, 10), courseMode: modos };
+    }
+    var tag = $('#datos-google');
+    if (tag) tag.textContent = JSON.stringify(curso);
+    var canon = $('link[rel="canonical"]');
+    if (canon) canon.setAttribute('href', location.href.split('#')[0]);
+    var desc = $('meta[name="description"]');
+    if (desc) desc.setAttribute('content', curso.description);
+  }
+
   function hidratarFicha(progs, cals, ctx) {
     ctx = ctx || {};
     var promos = ctx.promos;
@@ -512,8 +569,11 @@
       ? (progs.find(function (x) { return x.id === id; }) ||
          progs.find(function (x) { return x.id && x.id.indexOf(id) === 0; }) ||
          progs.find(function (x) { return x.id && (x.id.indexOf(id) > -1 || id.indexOf(x.id) > -1); }))
-      : progs.find(function (x) { return norm(x.name).indexOf('international trade') > -1 || norm(x.name).indexOf('negocios internacionales') > -1; });
+      : null;
+    // Sin ?id la ficha es la del Máster en Dirección de Negocios Internacionales con IA, escrita en programa.html.
+    // No está en programs.json: antes se rellenaba por error con los datos del Master's in International Trade.
     if (!p) return;
+    vaciarFichaPropia();
 
     var cal = buscarCalendario(p, cals);
     var dossierMatch = buscarDossier(p, dossiers, courseDossiers);
@@ -556,6 +616,7 @@
     if (h1) {
       var pref = p.kind === 'master' ? 'Programa de posgrado' : 'Curso ejecutivo';
       h1.innerHTML = '<span class="ligera">' + esc(p.type || pref) + '</span><span>' + esc(p.name) + '</span>';
+      h1.classList.toggle('ficha-titulo--largo', p.name.length > 24);
     }
     var entradilla = $('.ficha-cabeza .entradilla');
     if (entradilla) {
@@ -595,18 +656,21 @@
         if (/datos|analytics|big data/.test(pn) && /datos|analytics/.test(rn)) return true;
         if (/executive mba/.test(pn) && /executive mba/.test(rn)) return true;
         if (/international mba|\bmba\b/.test(pn) && /international mba|global mba/.test(rn)) return true;
-        if (/trade|internacional/.test(pn) && /trade/.test(rn)) return true;
+        if (/\btrade\b/.test(pn) && /trade/.test(rn)) return true;
         return false;
       });
       if (matchRk) {
         var rkImg = matchRk.badgeUrl || 'img/sellos/qs-stars-5-excellent.png';
+        // El forbes-2025.png de Studio (/hub/resources/rankings) ha perdido las letras: se usa la copia buena
+        var esForbes = /forbes-2025/.test(rkImg);
+        if (esForbes) rkImg = 'img/sellos/forbes-2025-blanco.png';
         var rkTag = matchRk.org + ' ' + matchRk.edition;
         var rkTxt = (matchRk.communicationClaim && matchRk.communicationClaim.es)
           ? matchRk.communicationClaim.es.replace(/[«»]/g, '').trim()
           : matchRk.line('es');
         var rkHtml = rkTxt.indexOf(rkTag) > -1 ? esc(rkTxt) : esc(rkTxt.replace(/\.$/, '')) + ' <strong>(' + esc(rkTag) + ')</strong>.';
         selloBox.innerHTML =
-          '<img src="' + esc(rkImg) + '" alt="' + esc(rkTag) + '" width="64" height="64" style="flex:none;object-fit:contain">' +
+          '<img src="' + esc(rkImg) + '" alt="' + esc(rkTag) + '" width="' + (esForbes ? 128 : 64) + '" height="64" style="flex:none;object-fit:contain">' +
           '<p>' + rkHtml + '</p>';
       } else {
         var st = window.ENAE.stars();
@@ -616,9 +680,8 @@
       }
     }
 
-    // Hidratar resultados y perfil «¿Es para ti?» si se visualiza otro programa distinto al ejemplo base
-    var esEjemploTrade = /international trade|negocios internacionales/.test(norm(p.name));
-    if (!esEjemploTrade) {
+    // Resultados y perfil «¿Es para ti?» del programa que se visualiza
+    {
       var resFuente = $('#resultados .bloque__cab .fuente');
       var resLista = $('#resultados .resultados');
       if (resLista && cal && Array.isArray(cal.modules) && cal.modules.length) {
@@ -663,7 +726,6 @@
       var precioTxt = formatoLegible(p);
 
       dk.innerHTML =
-        '<div class="titulo-cajetin"><p>Datos oficiales · ENAE Studio</p><strong>' + esc(sd ? 'Edición ' + fmtLong.format(sd) : (p.source || 'Convocatoria 2026–2027')) + '</strong></div>' +
         '<div><dt>Titulación</dt><dd>' + esc([p.type, p.awarded].filter(Boolean).join(' · ') || 'ENAE Business School') + '</dd></div>' +
         '<div><dt>Duración</dt><dd>' + esc(durTxt) + '</dd></div>' +
         '<div><dt>Formato</dt><dd>' + esc(horarioTxt + (aulaTxt ? ' · ' + aulaTxt : '')) + '</dd></div>' +
@@ -695,7 +757,7 @@
           });
           htmlPlan += '</ul></details>';
         }
-        htmlPlan += '<div class="plan__acciones"><a class="boton boton--borde" href="#descarga">Recibe el programa completo <svg aria-hidden="true"><use href="#i-baja"/></svg></a></div>';
+        htmlPlan += '<div class="plan__acciones"><a class="boton boton--primario" href="#solicitud">Recibe el programa y el precio <svg aria-hidden="true"><use href="#i-baja"/></svg></a></div>';
         planBox.innerHTML = htmlPlan;
       }
     }
@@ -760,7 +822,7 @@
             if (pt) pt.textContent = 'Estructura académica oficial del dossier en ENAE Studio.';
             if (pfD) pfD.textContent = 'Fuente viva: dossier «' + (dossierMatch.data.name || p.name) + '» (ENAE Studio).';
           }
-          planBoxD.innerHTML = bloquesHtml + '<div class="plan__acciones"><a class="boton boton--borde" href="#descarga">Recibe el programa completo <svg aria-hidden="true"><use href="#i-baja"/></svg></a></div>';
+          planBoxD.innerHTML = bloquesHtml + '<div class="plan__acciones"><a class="boton boton--primario" href="#solicitud">Recibe el programa y el precio <svg aria-hidden="true"><use href="#i-baja"/></svg></a></div>';
         }
       }
     }
@@ -864,11 +926,12 @@
     if (precioGrande) {
       var principal = p.campus && p.campus !== '—' ? normPrecio(p.campus) : (p.virtual && p.virtual !== '—' ? normPrecio(p.virtual) : (p.price ? fmtEur(p.price) : 'Consultar tarifa'));
       precioGrande.textContent = principal;
-      var pf = $('#precio .bloque__cuerpo > .fuente');
+      var pf = $('#precio .precio-grande + .fuente');
       if (pf) {
         var detP = [];
-        if (p.campus && p.campus !== '—') detP.push('Presencial: ' + normPrecio(p.campus));
-        if (p.virtual && p.virtual !== '—') detP.push('Virtual Live: ' + normPrecio(p.virtual));
+        var dosModos = p.kind === 'master' && p.virtual && p.virtual !== '—';
+        if (p.campus && p.campus !== '—') detP.push((dosModos ? 'Presencial o Virtual Live: ' : 'Presencial: ') + normPrecio(p.campus));
+        if (p.virtual && p.virtual !== '—') detP.push((dosModos ? 'Virtual Live + inmersión en España: ' : 'Virtual Live: ') + normPrecio(p.virtual));
         if (p.fundae) detP.push('Bonificación FUNDAE estimada: ' + fmtEur(p.fundae) + ' (coste neto: ' + fmtEur(p.priceFundae) + ')');
         pf.textContent = (detP.length ? detP.join(' · ') + ' · ' : '') + 'Fuente oficial: ' + (p.source || 'ENAE Studio') + '.';
       }
@@ -906,11 +969,14 @@
       var faqLangTxt = esIngles
         ? 'Este programa se imparte 100 % en inglés. Se recomienda acreditar fluidez profesional para aprovechar los debates y casos prácticos internacionales.'
         : 'Las clases de este programa se imparten en español, con bibliografía y casos internacionales de apoyo.';
-      var faqDetails = $$('details p', faqBox);
-      if (faqDetails[0]) faqDetails[0].textContent = faqTitleTxt;
-      if (faqDetails[1]) faqDetails[1].textContent = faqVirtualTxt;
-      if (faqDetails[2]) faqDetails[2].textContent = faqLangTxt;
+      var ponFaq = function (clave, txt) { var el = $('[data-faq="' + clave + '"] p', faqBox); if (el) el.textContent = txt; };
+      ponFaq('titulo', faqTitleTxt);
+      ponFaq('virtual', faqVirtualTxt);
+      ponFaq('idioma', faqLangTxt);
     }
+
+    ocultarVacios();
+    datosParaGoogle(p, cal);
 
     if (typeof window.ENAE_OBRA_REFRESH === 'function') window.ENAE_OBRA_REFRESH();
   }
